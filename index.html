@@ -6,7 +6,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="MediaViva" />
-  <title>MediaViva — Registro e Medie</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%2334C759'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='14'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='%23FFFFFF' stroke-width='14' stroke-linecap='round' stroke-dasharray='260 327' transform='rotate(-90 90 90)'/%3E%3Ctext x='90' y='103' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='44' font-weight='800' fill='%23FFFFFF'%3EMV%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%2334C759'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='14'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='%23FFFFFF' stroke-width='14' stroke-linecap='round' stroke-dasharray='260 327' transform='rotate(-90 90 90)'/%3E%3Ctext x='90' y='103' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='44' font-weight='800' fill='%23FFFFFF'%3EMV%3C/text%3E%3C/svg%3E" />
+  <title>MediaViva</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -25,7 +27,7 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
       background-color: var(--ios-bg);
       color: #1C1C1E;
       margin: 0;
@@ -34,25 +36,30 @@
       overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       padding-top: env(safe-area-inset-top);
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
     }
 
     .ios-card {
       background: var(--ios-card);
-      border-radius: 16px;
+      border-radius: 18px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
     }
 
     /* Segmented Control iOS */
     .ios-segmented {
       background: rgba(118, 118, 128, 0.12);
-      border-radius: 10px;
-      padding: 2px;
+      border-radius: 11px;
+      padding: 2.5px;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
     }
 
+    .ios-segmented-2 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .ios-segmented button {
-      border-radius: 8px;
+      border-radius: 8.5px;
       font-size: 13px;
       font-weight: 600;
       padding: 7px 4px;
@@ -66,7 +73,7 @@
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
     }
 
-    /* Switch iOS */
+    /* Switch Toggle iOS */
     .ios-switch {
       position: relative;
       display: inline-block;
@@ -97,7 +104,7 @@
       width: 27px;
       left: 2px;
       bottom: 2px;
-      background-color: white;
+      background-color: #FFFFFF;
       transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
       border-radius: 50%;
       box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
@@ -142,7 +149,7 @@
       transform: translateY(100%);
       transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
       overflow-y: auto;
-      padding-bottom: max(20px, env(safe-area-inset-bottom));
+      padding-bottom: max(22px, env(safe-area-inset-bottom));
     }
 
     .sheet-backdrop.open .sheet-panel {
@@ -182,30 +189,31 @@
     }
   </style>
 </head>
-<body class="pb-28">
+<body>
 
   <!-- Toast di notifica -->
   <div id="toast" class="ios-toast" role="status" aria-live="polite"></div>
 
+  <!-- Contenitore principale centrato -->
   <div class="max-w-lg mx-auto px-4 pt-4">
 
-    <!-- Header iOS -->
-    <header class="flex items-center justify-between mb-3">
-      <div>
-        <h1 class="text-3xl font-bold tracking-tight text-black">MediaViva</h1>
-        <p id="syncStatusSubtitle" class="text-xs text-[#8E8E93] font-medium">Non ancora sincronizzato</p>
+    <!-- 1. Top Header -->
+    <header class="flex items-center justify-between gap-2 mb-4">
+      <div class="min-w-0">
+        <h1 class="text-3xl font-bold tracking-tight text-black leading-tight">MediaViva</h1>
+        <p id="syncStatusSubtitle" class="text-xs text-[#8E8E93] font-medium truncate mt-0.5">Non connesso</p>
       </div>
-      <div class="flex items-center gap-2">
-        <!-- Pulsante rapido Aggiorna / Accedi -->
-        <button id="headerSyncBtn" onclick="handleHeaderSyncClick()" title="Sincronizza ClasseViva" class="h-10 px-3 rounded-full bg-[#007AFF] text-white shadow-sm flex items-center gap-1.5 text-xs font-semibold active:scale-95 transition">
+      <div class="flex items-center gap-2 flex-shrink-0">
+        <!-- Pulsante Aggiorna / Accedi -->
+        <button id="headerSyncBtn" onclick="handleHeaderSyncClick()" class="h-10 px-3.5 rounded-full bg-[#007AFF] text-white shadow-sm flex items-center gap-1.5 text-xs font-semibold active:scale-95 transition">
           <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
           </svg>
-          <span id="headerSyncLabel">Accedi</span>
+          <span id="headerSyncLabel">Aggiorna</span>
         </button>
 
-        <!-- Impostazioni -->
-        <button onclick="openSettings()" title="Impostazioni" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#8E8E93] active:scale-95 transition">
+        <!-- Pulsante Impostazioni -->
+        <button onclick="openSettings()" aria-label="Impostazioni" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#8E8E93] active:scale-95 transition">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -214,117 +222,94 @@
       </div>
     </header>
 
-    <!-- Banner invito al login (visibile se non ancora connesso) -->
-    <div id="loginBanner" class="hidden mb-4 ios-card p-4 bg-gradient-to-r from-[#007AFF] to-[#5856D6] text-white">
-      <div class="flex items-center justify-between gap-3">
-        <div>
-          <div class="text-sm font-bold">Collega ClasseViva</div>
-          <p class="text-xs text-white/85 mt-0.5 leading-snug">Scarica in automatico tutti i tuoi voti e calcola la media reale.</p>
-        </div>
-        <button onclick="openLoginSheet()" class="bg-white text-[#007AFF] text-xs font-bold px-3.5 py-2.5 rounded-xl flex-shrink-0 active:scale-95 transition shadow-sm">
-          Accedi ora
-        </button>
+    <!-- Stato non connesso (Onboarding Card) -->
+    <section id="loggedOutCard" class="hidden ios-card p-6 text-center mb-5">
+      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-[#007AFF] to-[#34C759] flex items-center justify-center text-white text-2xl shadow-sm">
+        🎓
       </div>
-    </div>
-
-    <!-- Selettore Periodo iOS -->
-    <div class="ios-segmented mb-4" id="periodSelector">
-      <button type="button" data-period="1" onclick="setPeriod('1')">1° Periodo</button>
-      <button type="button" data-period="2" onclick="setPeriod('2')">2° Periodo</button>
-      <button type="button" data-period="all" class="active" onclick="setPeriod('all')">Tutto l'anno</button>
-    </div>
-
-    <!-- Dashboard Riepilogo -->
-    <section class="ios-card p-5 mb-5">
-      <div class="flex items-center justify-between gap-4">
-        <!-- Cerchio Media delle Medie -->
-        <div class="flex items-center gap-3.5">
-          <div class="relative w-20 h-20 flex-shrink-0">
-            <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
-              <circle cx="40" cy="40" r="34" fill="none" stroke="#F2F2F7" stroke-width="7"></circle>
-              <circle id="avgRing" cx="40" cy="40" r="34" fill="none" stroke="#D1D1D6" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;"></circle>
-            </svg>
-            <div class="absolute inset-0 flex flex-col items-center justify-center">
-              <span id="mediaDelleMedieVal" class="text-xl font-bold tracking-tight text-black">--</span>
-            </div>
-          </div>
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">Media delle Medie</div>
-            <div class="text-xs text-[#8E8E93] mt-0.5 leading-snug">Media tra le medie delle singole materie</div>
-          </div>
-        </div>
-
-        <!-- Media Generale -->
-        <div class="text-right pl-3 border-l border-[#E5E5EA]">
-          <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Generale</div>
-          <div id="mediaGeneraleVal" class="text-2xl font-bold text-black mt-0.5">--</div>
-          <div class="text-[11px] text-[#8E8E93]">tutti i voti</div>
-        </div>
-      </div>
-
-      <!-- Statistiche rapide -->
-      <div class="grid grid-cols-3 gap-2 mt-4 pt-4 border-t border-[#F2F2F7] text-center">
-        <div class="bg-[#F2F2F7] rounded-xl py-2 px-1">
-          <div id="statTotalGrades" class="text-base font-bold text-black">0</div>
-          <div class="text-[11px] text-[#8E8E93] font-medium">Voti validi</div>
-        </div>
-        <div class="bg-[#E8F8EE] rounded-xl py-2 px-1">
-          <div id="statSuff" class="text-base font-bold text-[#248A3D]">0</div>
-          <div class="text-[11px] text-[#248A3D] font-medium">Materie ≥ 6</div>
-        </div>
-        <div class="bg-[#FFEBEA] rounded-xl py-2 px-1">
-          <div id="statInsuff" class="text-base font-bold text-[#D70015]">0</div>
-          <div class="text-[11px] text-[#D70015] font-medium">Materie &lt; 6</div>
-        </div>
-      </div>
+      <h2 class="text-lg font-bold text-black">Collega il tuo Registro</h2>
+      <p class="text-sm text-[#8E8E93] mt-1 mb-5 leading-relaxed">
+        Accedi con le tue credenziali ClasseViva per scaricare automaticamente i voti e calcolare la tua media reale.
+      </p>
+      <button onclick="openLoginSheet()" class="w-full bg-[#007AFF] text-white font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition shadow-sm">
+        Accedi con ClasseViva
+      </button>
     </section>
 
-    <!-- Intestazione Lista Materie -->
-    <div class="flex items-center justify-between mb-3 px-1">
-      <h2 class="text-lg font-bold text-black">Le tue Materie</h2>
-      <button onclick="openSheet('addSubjectSheet')" class="text-sm font-semibold text-[#007AFF] active:opacity-60 transition flex items-center gap-1 py-1 px-2 rounded-lg">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-        </svg>
-        Manuale
-      </button>
-    </div>
+    <!-- Contenuto principale (visibile quando connesso o con dati in cache) -->
+    <main id="mainContent">
+      <!-- 2. Segmented Control Periodo -->
+      <div class="ios-segmented mb-4" id="periodSelector">
+        <button type="button" data-period="1" onclick="setPeriod('1')">1° Periodo</button>
+        <button type="button" data-period="2" onclick="setPeriod('2')">2° Periodo</button>
+        <button type="button" data-period="all" class="active" onclick="setPeriod('all')">Tutto l'anno</button>
+      </div>
 
-    <!-- Container Lista Materie -->
-    <div id="subjectsList" class="space-y-3"></div>
+      <!-- 3. Main Summary Card -->
+      <section class="ios-card p-5 mb-5">
+        <div class="flex items-center justify-between gap-3">
+          <!-- Sinistra: Cerchio Media delle Medie -->
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="relative w-20 h-20 flex-shrink-0">
+              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="34" fill="none" stroke="#F2F2F7" stroke-width="7"></circle>
+                <circle id="avgRing" cx="40" cy="40" r="34" fill="none" stroke="#D1D1D6" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.63" stroke-dashoffset="213.63" style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;"></circle>
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center">
+                <span id="mediaDelleMedieVal" class="text-xl font-bold tracking-tight text-black">—</span>
+              </div>
+            </div>
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Media delle Medie</div>
+              <div class="text-xs text-[#8E8E93] mt-0.5 leading-snug">Media tra le medie delle singole materie</div>
+            </div>
+          </div>
 
-    <!-- Stato vuoto -->
-    <div id="emptyState" class="hidden ios-card p-8 text-center">
-      <div class="text-4xl mb-2">🎓</div>
-      <h3 class="text-base font-bold text-black">Nessun voto presente</h3>
-      <p class="text-sm text-[#8E8E93] mt-1 mb-4">Accedi con il tuo account ClasseViva per scaricare i voti in automatico oppure aggiungili a mano.</p>
-      <div class="flex justify-center gap-2">
-        <button onclick="openLoginSheet()" class="bg-[#007AFF] text-white text-sm font-semibold px-4 py-2.5 rounded-xl active:scale-95 transition">
-          Accedi a ClasseViva
-        </button>
-        <button onclick="openSheet('addSubjectSheet')" class="bg-[#E5E5EA] text-black text-sm font-semibold px-4 py-2.5 rounded-xl active:scale-95 transition">
-          + Materia
+          <!-- Destra: Media Generale con divisore verticale -->
+          <div class="text-right pl-3 border-l border-[#E5E5EA] flex-shrink-0">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Generale</div>
+            <div id="mediaGeneraleVal" class="text-2xl font-bold text-black mt-0.5">—</div>
+            <div class="text-[11px] text-[#8E8E93]">tutti i voti</div>
+          </div>
+        </div>
+
+        <!-- Statistiche rapide (3 box) -->
+        <div class="grid grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-[#F2F2F7] text-center">
+          <div class="bg-[#F2F2F7] rounded-xl py-2.5 px-1">
+            <div id="statTotalGrades" class="text-base font-bold text-black">0</div>
+            <div class="text-[11px] text-[#8E8E93] font-medium">Voti validi</div>
+          </div>
+          <div class="bg-[#E8F8EE] rounded-xl py-2.5 px-1">
+            <div id="statSuff" class="text-base font-bold text-[#248A3D]">0</div>
+            <div class="text-[11px] text-[#248A3D] font-medium">Materie ≥ 6</div>
+          </div>
+          <div class="bg-[#FFEBEA] rounded-xl py-2.5 px-1">
+            <div id="statInsuff" class="text-base font-bold text-[#D70015]">0</div>
+            <div class="text-[11px] text-[#D70015] font-medium">Materie &lt; 6</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Section Header Materie + Simulatore -->
+      <div class="flex items-center justify-between mb-3 px-1">
+        <h2 class="text-lg font-bold text-black">Le tue Materie</h2>
+        <button onclick="openSimulator()" class="inline-flex items-center gap-1.5 bg-white text-[#5856D6] text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition">
+          <span>🎯</span>
+          <span>Simulatore</span>
         </button>
       </div>
-    </div>
 
-  </div>
+      <!-- 5. Lista Materie -->
+      <div id="subjectsList" class="space-y-3"></div>
 
-  <!-- Barra Azioni Rapide in basso -->
-  <div class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-32px)] max-w-lg z-30">
-    <div class="bg-white/90 backdrop-blur-md border border-black/5 shadow-lg rounded-2xl p-2 flex items-center justify-around gap-2">
-      <button onclick="handleHeaderSyncClick()" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold text-[#007AFF] active:bg-[#F2F2F7] transition">
-        <span>🔄</span> Sincronizza
-      </button>
-      <div class="w-px h-6 bg-[#E5E5EA]"></div>
-      <button onclick="openSimulator()" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold text-[#5856D6] active:bg-[#F2F2F7] transition">
-        <span>🎯</span> Simulatore
-      </button>
-      <div class="w-px h-6 bg-[#E5E5EA]"></div>
-      <button onclick="openSheet('addSubjectSheet')" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl text-xs font-semibold text-[#34C759] active:bg-[#F2F2F7] transition">
-        <span>＋</span> Materia
-      </button>
-    </div>
+      <!-- Stato nessun voto nel periodo selezionato -->
+      <div id="emptyPeriodState" class="hidden ios-card p-6 text-center">
+        <div class="text-3xl mb-1.5">📭</div>
+        <p class="text-sm font-semibold text-black">Nessun voto in questo periodo</p>
+        <p class="text-xs text-[#8E8E93] mt-1">Seleziona un altro periodo in alto oppure premi Aggiorna.</p>
+      </div>
+    </main>
+
   </div>
 
   <!-- ==================== MODALE: LOGIN CLASSEVIVA ==================== -->
@@ -334,15 +319,14 @@
       <div class="flex items-center justify-between mb-4">
         <div>
           <h3 class="text-lg font-bold text-black">Accedi a ClasseViva</h3>
-          <p class="text-xs text-[#8E8E93]">Connessione tramite il tuo proxy Cloudflare</p>
+          <p class="text-xs text-[#8E8E93]">Usa le stesse credenziali del registro</p>
         </div>
         <button onclick="closeSheet('loginSheet')" class="text-sm font-semibold text-[#8E8E93] p-1">Chiudi</button>
       </div>
 
-      <!-- Box Errore Login -->
       <div id="loginErrorBox" class="hidden mb-4 p-3 rounded-xl bg-[#FFEBEA] text-[#D70015] text-xs font-semibold leading-relaxed"></div>
 
-      <!-- Selezione account multiplo (choices) -->
+      <!-- Selezione profilo (se account multipli) -->
       <div id="choicesContainer" class="hidden mb-4 space-y-2">
         <div class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93] px-1">Seleziona il profilo</div>
         <div id="choicesList" class="space-y-2"></div>
@@ -360,10 +344,10 @@
           </div>
         </div>
 
-        <div class="ios-card p-3.5 flex items-center justify-between">
+        <div class="ios-card p-3.5 flex items-center justify-between gap-3">
           <div>
-            <div class="text-sm font-medium text-black">Salva credenziali su questo dispositivo</div>
-            <div class="text-xs text-[#8E8E93]">Restano solo nel tuo iPhone per aggiornare con 1 tap</div>
+            <div class="text-sm font-medium text-black">Ricorda credenziali</div>
+            <div class="text-xs text-[#8E8E93]">Salvate solo su questo dispositivo per aggiornare in un tap</div>
           </div>
           <label class="ios-switch">
             <input type="checkbox" id="cvSaveCreds" checked />
@@ -378,121 +362,108 @@
     </div>
   </div>
 
-  <!-- ==================== MODALE: NUOVA MATERIA ==================== -->
-  <div id="addSubjectSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'addSubjectSheet')">
+  <!-- ==================== MODALE: DETTAGLIO VOTO ==================== -->
+  <div id="gradeDetailSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'gradeDetailSheet')">
     <div class="sheet-panel p-5">
       <div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-black">Nuova Materia</h3>
-        <button onclick="closeSheet('addSubjectSheet')" class="text-sm font-semibold text-[#8E8E93] p-1">Chiudi</button>
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="min-w-0">
+          <h3 id="detailSubject" class="text-lg font-bold text-black leading-snug"></h3>
+          <p id="detailMeta" class="text-xs text-[#8E8E93] mt-0.5"></p>
+        </div>
+        <div id="detailBadge" class="px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0"></div>
       </div>
 
-      <form onsubmit="handleAddSubject(event)" class="space-y-4">
-        <div class="ios-card p-3">
-          <input id="newSubjectName" type="text" placeholder="Nome materia (es. Matematica)" required class="w-full text-base bg-transparent outline-none text-black placeholder-[#8E8E93]" />
-        </div>
-        <button type="submit" class="w-full bg-[#007AFF] text-white font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition shadow-sm">
-          Aggiungi Materia
-        </button>
-      </form>
+      <div id="detailBlueNotice" class="hidden mb-3 px-3.5 py-2.5 rounded-xl bg-[#E5F1FF] text-[#007AFF] text-xs font-semibold">
+        Voto blu: non fa media nel calcolo scolastico.
+      </div>
+
+      <div class="ios-card p-4 mb-4">
+        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Note del docente</div>
+        <p id="detailNotes" class="text-sm text-[#1C1C1E] leading-relaxed"></p>
+      </div>
+
+      <button onclick="closeSheet('gradeDetailSheet')" class="w-full bg-white text-black font-semibold py-3 rounded-2xl active:scale-[0.98] transition shadow-sm">
+        Chiudi
+      </button>
     </div>
   </div>
 
-  <!-- ==================== MODALE: AGGIUNGI VOTO MANUALE ==================== -->
-  <div id="addGradeSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'addGradeSheet')">
-    <div class="sheet-panel p-5">
-      <div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h3 class="text-lg font-bold text-black">Aggiungi Voto</h3>
-          <p id="addGradeSubjectTitle" class="text-xs font-semibold text-[#007AFF]"></p>
-        </div>
-        <button onclick="closeSheet('addGradeSheet')" class="text-sm font-semibold text-[#8E8E93] p-1">Chiudi</button>
-      </div>
-
-      <form onsubmit="handleAddGrade(event)" class="space-y-4">
-        <input type="hidden" id="gradeSubjectId" />
-
-        <div class="ios-card p-4">
-          <div class="flex items-center justify-between gap-3">
-            <input id="gradeInput" type="text" inputmode="text" placeholder="Es. 7+, 6½, 8-, 6/7" required oninput="updateGradePreview()" class="w-full text-2xl font-bold bg-transparent outline-none text-black placeholder-[#C7C7CC]" />
-            <div id="gradePreviewBadge" class="px-3 py-1.5 rounded-xl bg-[#F2F2F7] text-sm font-bold text-[#8E8E93] whitespace-nowrap">= --</div>
-          </div>
-
-          <div class="mt-3 pt-3 border-t border-[#F2F2F7]">
-            <div class="grid grid-cols-5 gap-1.5">
-              <button type="button" onclick="quickSetBase('4')" class="py-2 rounded-xl bg-[#F2F2F7] font-bold text-sm active:bg-[#E5E5EA]">4</button>
-              <button type="button" onclick="quickSetBase('5')" class="py-2 rounded-xl bg-[#F2F2F7] font-bold text-sm active:bg-[#E5E5EA]">5</button>
-              <button type="button" onclick="quickSetBase('6')" class="py-2 rounded-xl bg-[#F2F2F7] font-bold text-sm active:bg-[#E5E5EA]">6</button>
-              <button type="button" onclick="quickSetBase('7')" class="py-2 rounded-xl bg-[#F2F2F7] font-bold text-sm active:bg-[#E5E5EA]">7</button>
-              <button type="button" onclick="quickSetBase('8')" class="py-2 rounded-xl bg-[#F2F2F7] font-bold text-sm active:bg-[#E5E5EA]">8</button>
-              <button type="button" onclick="quickSetBase('9')" class="py-2 rounded-xl bg-[#F2F2F7] font-bold text-sm active:bg-[#E5E5EA]">9</button>
-              <button type="button" onclick="quickSetBase('10')" class="py-2 rounded-xl bg-[#F2F2F7] font-bold text-sm active:bg-[#E5E5EA]">10</button>
-              <button type="button" onclick="quickApplyMod('-')" class="py-2 rounded-xl bg-[#E8F0FE] text-[#007AFF] font-bold text-sm active:opacity-70">−</button>
-              <button type="button" onclick="quickApplyMod('+')" class="py-2 rounded-xl bg-[#E8F0FE] text-[#007AFF] font-bold text-sm active:opacity-70">+</button>
-              <button type="button" onclick="quickApplyMod('½')" class="py-2 rounded-xl bg-[#E8F0FE] text-[#007AFF] font-bold text-sm active:opacity-70">½</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="ios-card divide-y divide-[#F2F2F7]">
-          <div class="p-3.5 flex items-center justify-between">
-            <span class="text-sm font-medium text-black">Periodo</span>
-            <div class="flex gap-1.5" id="gradePeriodGroup">
-              <button type="button" data-gperiod="1" onclick="selectGradePeriod('1')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#007AFF] text-white">1° Periodo</button>
-              <button type="button" data-gperiod="2" onclick="selectGradePeriod('2')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#F2F2F7] text-[#3A3A3C]">2° Periodo</button>
-            </div>
-          </div>
-
-          <div class="p-3.5 flex items-center justify-between">
-            <div>
-              <div class="text-sm font-medium text-black">Voto Blu (non fa media)</div>
-              <div class="text-xs text-[#8E8E93]">Mostrato ma escluso dal calcolo</div>
-            </div>
-            <label class="ios-switch">
-              <input type="checkbox" id="gradeIsBlue" onchange="updateGradePreview()" />
-              <span class="ios-slider"></span>
-            </label>
-          </div>
-        </div>
-
-        <button type="submit" class="w-full bg-[#007AFF] text-white font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition shadow-sm">
-          Salva Voto
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== MODALE: SIMULATORE OBIETTIVO ==================== -->
+  <!-- ==================== MODALE: SIMULATORE ==================== -->
   <div id="simulatorSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'simulatorSheet')">
     <div class="sheet-panel p-5">
       <div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
       <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-black">🎯 Simulatore Obiettivo</h3>
+        <h3 class="text-lg font-bold text-black">🎯 Simulatore</h3>
         <button onclick="closeSheet('simulatorSheet')" class="text-sm font-semibold text-[#8E8E93] p-1">Chiudi</button>
       </div>
 
-      <div class="space-y-4">
-        <div class="ios-card p-3.5">
-          <label class="block text-xs font-semibold uppercase tracking-wider text-[#8E8E93] mb-1.5">Scegli cosa simulare</label>
-          <select id="simTargetSubject" onchange="calculateSimulation()" class="w-full text-base font-semibold bg-[#F2F2F7] rounded-xl p-3 outline-none text-black"></select>
+      <!-- Selettore Materia -->
+      <div class="ios-card p-3.5 mb-3">
+        <div class="flex items-center justify-between mb-1.5">
+          <label class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Materia</label>
+          <span id="simCurrentAvgBadge" class="text-xs font-bold text-[#007AFF]"></span>
         </div>
+        <select id="simSubjectSelect" onchange="onSimSubjectChange()" class="w-full text-sm font-semibold bg-[#F2F2F7] rounded-xl p-3 outline-none text-black"></select>
+      </div>
 
-        <div class="ios-card p-3.5">
+      <!-- Segmented Mode: Obiettivo vs Voti Ipotetici -->
+      <div class="ios-segmented ios-segmented-2 mb-4" id="simModeSelector">
+        <button type="button" data-mode="target" class="active" onclick="setSimMode('target')">Obiettivo Media</button>
+        <button type="button" data-mode="hypo" onclick="setSimMode('hypo')">Simula Voti</button>
+      </div>
+
+      <!-- MODALITÀ A: Obiettivo Media -->
+      <div id="simTargetPane" class="space-y-3">
+        <div class="ios-card p-4">
           <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">Media Obiettivo</span>
-            <span id="simGoalDisplay" class="text-lg font-bold text-[#007AFF]">6,00</span>
+            <span class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">Media obiettivo</span>
+            <span id="simTargetValDisplay" class="text-lg font-bold text-[#007AFF]">8,00</span>
           </div>
           <div class="grid grid-cols-4 gap-2 mb-3">
-            <button type="button" onclick="setSimGoal(6)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">6</button>
-            <button type="button" onclick="setSimGoal(7)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">7</button>
-            <button type="button" onclick="setSimGoal(8)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">8</button>
-            <button type="button" onclick="setSimGoal(9)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">9</button>
+            <button type="button" onclick="setSimTarget(6)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">6</button>
+            <button type="button" onclick="setSimTarget(7)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">7</button>
+            <button type="button" onclick="setSimTarget(8)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">8</button>
+            <button type="button" onclick="setSimTarget(9)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">9</button>
           </div>
-          <input id="simGoalRange" type="range" min="5" max="10" step="0.25" value="6" oninput="setSimGoal(this.value)" class="w-full accent-[#007AFF]" />
+          <input id="simTargetRange" type="range" min="5" max="10" step="0.25" value="8" oninput="setSimTarget(this.value)" class="w-full accent-[#007AFF]" />
+
+          <div class="mt-4 pt-3 border-t border-[#F2F2F7] flex items-center justify-between">
+            <span class="text-xs font-semibold text-[#3A3A3C]">Numero prossime verifiche</span>
+            <div class="flex gap-1.5" id="simTestsCountGroup">
+              <button type="button" data-tests="1" onclick="setSimTestsCount(1)" class="w-9 h-8 rounded-lg text-xs font-bold bg-[#007AFF] text-white">1</button>
+              <button type="button" data-tests="2" onclick="setSimTestsCount(2)" class="w-9 h-8 rounded-lg text-xs font-bold bg-[#F2F2F7] text-[#3A3A3C]">2</button>
+              <button type="button" data-tests="3" onclick="setSimTestsCount(3)" class="w-9 h-8 rounded-lg text-xs font-bold bg-[#F2F2F7] text-[#3A3A3C]">3</button>
+            </div>
+          </div>
         </div>
 
-        <div id="simResultCard" class="ios-card p-5 text-center"></div>
+        <div id="simTargetResult" class="ios-card p-5 text-center"></div>
+      </div>
+
+      <!-- MODALITÀ B: Aggiungi Voti Ipotetici -->
+      <div id="simHypoPane" class="hidden space-y-3">
+        <div class="ios-card p-4">
+          <div class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93] mb-2">Aggiungi voto ipotetico</div>
+          <div class="flex gap-2">
+            <input id="hypoInput" type="number" min="1" max="10" step="0.25" placeholder="Es. 8 o 7.5" class="flex-1 bg-[#F2F2F7] rounded-xl px-3.5 py-2.5 text-base font-semibold outline-none text-black" />
+            <button type="button" onclick="addHypoGrade()" class="bg-[#007AFF] text-white text-sm font-semibold px-4 rounded-xl active:scale-95 transition">Aggiungi</button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 mt-3">
+            <button type="button" onclick="quickAddHypo(5)" class="px-2.5 py-1 rounded-lg bg-[#FFEBEA] text-[#D70015] text-xs font-bold">5</button>
+            <button type="button" onclick="quickAddHypo(6)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">6</button>
+            <button type="button" onclick="quickAddHypo(7)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">7</button>
+            <button type="button" onclick="quickAddHypo(7.5)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">7½</button>
+            <button type="button" onclick="quickAddHypo(8)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">8</button>
+            <button type="button" onclick="quickAddHypo(9)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">9</button>
+            <button type="button" onclick="quickAddHypo(10)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">10</button>
+          </div>
+
+          <div id="hypoList" class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-[#F2F2F7]"></div>
+        </div>
+
+        <div id="simHypoResult" class="ios-card p-4"></div>
       </div>
     </div>
   </div>
@@ -507,9 +478,21 @@
       </div>
 
       <div class="space-y-4">
+        <!-- Toggle mostra/nascondi voti blu -->
+        <div class="ios-card p-4 flex items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-semibold text-black">Mostra voti blu</div>
+            <div class="text-xs text-[#8E8E93]">Visualizza i voti che non fanno media nelle materie</div>
+          </div>
+          <label class="ios-switch">
+            <input type="checkbox" id="toggleShowBlue" onchange="handleToggleBlueGrades()" />
+            <span class="ios-slider"></span>
+          </label>
+        </div>
+
         <!-- Configurazione Proxy Cloudflare -->
         <div class="ios-card p-4 space-y-2">
-          <label class="block text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">URL Proxy Cloudflare Worker</label>
+          <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">URL Proxy Cloudflare</label>
           <input id="proxyUrlInput" type="url" class="w-full text-sm bg-[#F2F2F7] rounded-xl p-3 outline-none text-black font-mono" />
           <div class="flex justify-end gap-2 pt-1">
             <button onclick="resetProxyUrl()" class="text-xs font-semibold text-[#8E8E93] px-3 py-1.5 rounded-lg">Predefinito</button>
@@ -517,37 +500,15 @@
           </div>
         </div>
 
-        <!-- Account & Dati -->
+        <!-- Gestione Account -->
         <div class="ios-card overflow-hidden divide-y divide-[#F2F2F7]">
           <button onclick="openLoginFromSettings()" class="w-full text-left p-4 text-sm font-semibold text-[#007AFF] active:bg-[#F2F2F7] transition">
-            Cambia account / Accedi a ClasseViva
+            Cambia account ClasseViva
           </button>
-          <button onclick="logoutAccount()" class="w-full text-left p-4 text-sm font-semibold text-[#FF9500] active:bg-[#F2F2F7] transition">
-            Logout (rimuovi token e credenziali)
-          </button>
-          <button onclick="openConfirmClear()" class="w-full text-left p-4 text-sm font-semibold text-[#FF3B30] active:bg-[#F2F2F7] transition">
-            Svuota tutti i dati locali
+          <button onclick="logoutAccount()" class="w-full text-left p-4 text-sm font-semibold text-[#FF3B30] active:bg-[#F2F2F7] transition">
+            Esci (Logout e rimuovi dati)
           </button>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODALE: CONFERMA SVUOTA TUTTO ==================== -->
-  <div id="confirmClearSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'confirmClearSheet')">
-    <div class="sheet-panel p-5">
-      <div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
-      <div class="text-center mb-5">
-        <h3 class="text-lg font-bold text-black">Svuotare tutti i dati?</h3>
-        <p class="text-sm text-[#8E8E93] mt-1">Verranno rimossi tutti i voti, le materie e la sessione salvata su questo dispositivo.</p>
-      </div>
-      <div class="space-y-2.5">
-        <button onclick="clearAllData()" class="w-full bg-[#FF3B30] text-white font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition">
-          Sì, svuota tutto
-        </button>
-        <button onclick="closeSheet('confirmClearSheet')" class="w-full bg-white text-black font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition">
-          Annulla
-        </button>
       </div>
     </div>
   </div>
@@ -555,13 +516,13 @@
   <script>
     // ==================== CONFIGURAZIONE & STATO ====================
     const DEFAULT_PROXY_URL = 'https://media-proxy.lucamagni-it.workers.dev';
-    const STORAGE_KEY = 'mediaviva_cv_v2';
+    const STORAGE_KEY = 'mediaviva_pwa_v3';
 
     let state = {
       proxyUrl: DEFAULT_PROXY_URL,
       period: 'all', // '1', '2', 'all'
-      subjects: [],
-      expandedSubjectId: null,
+      showBlueGrades: true,
+      grades: [], // array piatto dei voti scaricati da ClasseViva
       auth: {
         token: null,
         ident: null,
@@ -576,7 +537,15 @@
       }
     };
 
-    let selectedGradePeriod = '1';
+    // Stato Simulatore
+    let simState = {
+      mode: 'target', // 'target' | 'hypo'
+      subjectKey: '',
+      targetAvg: 8,
+      testsCount: 1,
+      hypoGrades: []
+    };
+
     let isSyncing = false;
 
     // ==================== PERSISTENZA LOCALSTORAGE ====================
@@ -584,12 +553,13 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           proxyUrl: state.proxyUrl,
-          subjects: state.subjects,
+          showBlueGrades: state.showBlueGrades,
+          grades: state.grades,
           auth: state.auth,
           savedCreds: state.savedCreds
         }));
       } catch (e) {
-        console.error('Errore salvataggio:', e);
+        console.error('Errore salvataggio localStorage:', e);
       }
     }
 
@@ -599,12 +569,13 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed.proxyUrl) state.proxyUrl = parsed.proxyUrl.replace(/\/+$/, '');
-          if (Array.isArray(parsed.subjects)) state.subjects = parsed.subjects;
+          if (typeof parsed.showBlueGrades === 'boolean') state.showBlueGrades = parsed.showBlueGrades;
+          if (Array.isArray(parsed.grades)) state.grades = parsed.grades;
           if (parsed.auth) state.auth = { ...state.auth, ...parsed.auth };
           if (parsed.savedCreds) state.savedCreds = { ...state.savedCreds, ...parsed.savedCreds };
         }
       } catch (e) {
-        console.error('Errore lettura dati:', e);
+        console.error('Errore lettura localStorage:', e);
       }
     }
 
@@ -625,20 +596,20 @@
       try {
         data = await res.json();
       } catch {
-        throw new Error('Risposta non valida dal proxy. Controlla l\'URL del Worker nelle Impostazioni.');
+        throw new Error('Risposta non valida dal proxy Cloudflare. Verifica l\'URL nelle Impostazioni.');
       }
 
       if (!res.ok) {
         if (res.status === 422 || res.status === 401) {
-          throw new Error('Username o password ClasseViva errati.');
+          throw new Error('Codice utente o password ClasseViva errati.');
         }
-        throw new Error(data.error || `Errore durante il login (codice ${res.status}).`);
+        throw new Error(data.error || `Errore di accesso (codice ${res.status}).`);
       }
 
       return data;
     }
 
-    async function fetchAndMapGrades(studentId, token) {
+    async function fetchGradesFromApi(studentId, token) {
       const proxy = getCleanProxyUrl();
       const res = await fetch(`${proxy}/students/${studentId}/grades`, {
         method: 'GET',
@@ -658,40 +629,26 @@
       const data = await res.json();
       const rawGrades = Array.isArray(data.grades) ? data.grades : [];
 
-      // Raggruppa per materia (subjectDesc)
-      const subjectMap = new Map();
-
-      rawGrades.forEach(g => {
-        const rawName = g.subjectDesc || 'Altra Materia';
-        const name = toTitleCase(rawName);
-        const key = name.toLowerCase();
-
-        if (!subjectMap.has(key)) {
-          subjectMap.set(key, { id: uid(), name, grades: [] });
-        }
-
-        const isBlue = g.color === 'blue' || g.decimalValue === null || g.decimalValue === undefined;
-        const period = (g.periodPos && Number(g.periodPos) >= 2) ? '2' : '1';
-        const val = isBlue ? (g.decimalValue ?? 0) : Number(g.decimalValue);
-
-        subjectMap.get(key).grades.push({
-          id: g.evtId ? String(g.evtId) : uid(),
-          label: g.displayValue || (g.decimalValue != null ? String(g.decimalValue) : '—'),
-          value: isNaN(val) ? 0 : val,
-          period,
-          isBlue,
-          date: formatIsoDate(g.evtDate),
-          note: (g.notesForFamily || g.componentDesc || '').trim(),
-          fromCV: true
+      // Filtra i voti annullati e normalizza i campi
+      return rawGrades
+        .filter(g => g.canceled !== true)
+        .map((g, idx) => {
+          const isBlue = g.color === 'blue' || g.decimalValue === null || g.decimalValue === undefined;
+          const periodPos = Number(g.periodPos) || 1;
+          return {
+            id: g.evtId ? String(g.evtId) : `g_${idx}_${Date.now()}`,
+            subjectDesc: toTitleCase(g.subjectDesc || 'Altra Materia'),
+            periodPos,
+            displayValue: g.displayValue || (g.decimalValue != null ? String(g.decimalValue) : '—'),
+            decimalValue: isBlue ? null : Number(g.decimalValue),
+            color: g.color || (isBlue ? 'blue' : (Number(g.decimalValue) >= 6 ? 'green' : 'red')),
+            isBlue,
+            evtDate: g.evtDate || '',
+            notesForFamily: (g.notesForFamily || g.componentDesc || '').trim()
+          };
         });
-      });
-
-      // Ordina materie alfabeticamente
-      const syncedSubjects = Array.from(subjectMap.values()).sort((a, b) => a.name.localeCompare(b.name));
-      return { subjects: syncedSubjects, totalCount: rawGrades.length };
     }
 
-    // Gestisce invio form di login
     async function handleLoginSubmit(e, chosenIdent = null) {
       if (e) e.preventDefault();
       const uidVal = document.getElementById('cvUid').value.trim();
@@ -706,7 +663,7 @@
       try {
         const loginData = await performLogin(uidVal, passVal, chosenIdent);
 
-        // Caso account multipli (choices)
+        // Gestione eventuali profili multipli
         if (Array.isArray(loginData.choices) && loginData.choices.length > 0 && !loginData.token) {
           renderChoices(loginData.choices);
           setLoginLoading(false);
@@ -718,7 +675,7 @@
         }
 
         const studentId = String(loginData.ident).replace(/\D/g, '');
-        const { subjects, totalCount } = await fetchAndMapGrades(studentId, loginData.token);
+        const grades = await fetchGradesFromApi(studentId, loginData.token);
 
         state.auth = {
           token: loginData.token,
@@ -729,20 +686,14 @@
           lastSync: new Date().toISOString()
         };
 
-        if (saveCreds) {
-          state.savedCreds = { uid: uidVal, pass: passVal };
-        } else {
-          state.savedCreds = { uid: '', pass: '' };
-        }
-
-        state.subjects = subjects;
-        state.expandedSubjectId = null;
+        state.savedCreds = saveCreds ? { uid: uidVal, pass: passVal } : { uid: '', pass: '' };
+        state.grades = grades;
         saveState();
 
         document.getElementById('choicesContainer').classList.add('hidden');
         closeSheet('loginSheet');
         renderAll();
-        showToast(`Sincronizzati ${totalCount} voti!`);
+        showToast(`Sincronizzati ${grades.length} voti!`);
       } catch (err) {
         showLoginError(err.message || 'Errore di connessione. Riprova tra poco.');
       } finally {
@@ -765,7 +716,6 @@
       container.classList.remove('hidden');
     }
 
-    // Click sul tasto Aggiorna/Accedi in header o toolbar
     async function handleHeaderSyncClick() {
       if (!state.auth.token || !state.auth.studentId) {
         openLoginSheet();
@@ -775,172 +725,160 @@
 
       setSyncingVisual(true);
       try {
-        const { subjects, totalCount } = await fetchAndMapGrades(state.auth.studentId, state.auth.token);
-        state.subjects = subjects;
+        const grades = await fetchGradesFromApi(state.auth.studentId, state.auth.token);
+        state.grades = grades;
         state.auth.lastSync = new Date().toISOString();
         saveState();
         renderAll();
-        showToast(`Aggiornato: ${totalCount} voti`);
+        showToast(`Aggiornato: ${grades.length} voti`);
       } catch (err) {
-        // Se il token è scaduto ma abbiamo le credenziali salvate, riautentica in silenzio
+        // Rinnovo automatico token se scaduto e credenziali salvate
         if (err.code === 'SESSION_EXPIRED' && state.savedCreds.uid && state.savedCreds.pass) {
           try {
             const loginData = await performLogin(state.savedCreds.uid, state.savedCreds.pass, state.auth.ident);
             if (loginData.token) {
               state.auth.token = loginData.token;
-              const { subjects, totalCount } = await fetchAndMapGrades(state.auth.studentId, state.auth.token);
-              state.subjects = subjects;
+              const grades = await fetchGradesFromApi(state.auth.studentId, state.auth.token);
+              state.grades = grades;
               state.auth.lastSync = new Date().toISOString();
               saveState();
               renderAll();
-              showToast(`Aggiornato: ${totalCount} voti`);
+              showToast(`Aggiornato: ${grades.length} voti`);
               return;
             }
           } catch {
             // Fallback al login manuale
           }
         }
-        showToast('Sessione scaduta: effettua di nuovo il login');
+        showToast('Sessione scaduta: effettua di nuovo l\'accesso');
         openLoginSheet();
       } finally {
         setSyncingVisual(false);
       }
     }
 
-    // ==================== PARSING & CALCOLI ====================
-    function parseItalianGrade(raw) {
-      if (!raw) return null;
-      let str = String(raw).trim().replace(',', '.').replace(/\s+/g, '');
-
-      const slashMatch = str.match(/^(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
-      if (slashMatch) {
-        const a = parseFloat(slashMatch[1]), b = parseFloat(slashMatch[2]);
-        if (!isNaN(a) && !isNaN(b)) return round2((a + b) / 2);
-      }
-      const halfMatch = str.match(/^(\d+)½$/);
-      if (halfMatch) return parseFloat(halfMatch[1]) + 0.5;
-      const plusMatch = str.match(/^(\d+)\+$/);
-      if (plusMatch) return parseFloat(plusMatch[1]) + 0.25;
-      const minusMatch = str.match(/^(\d+)-$/);
-      if (minusMatch) return parseFloat(minusMatch[1]) - 0.25;
-
-      const num = parseFloat(str);
-      if (!isNaN(num) && num >= 0 && num <= 10) return round2(num);
-      return null;
+    // ==================== LOGICA DATI & CALCOLI ====================
+    function getFilteredGrades() {
+      return state.grades.filter(g => {
+        if (state.period === '1') return g.periodPos === 1;
+        if (state.period === '2') return g.periodPos >= 2;
+        return true;
+      });
     }
 
-    function round2(n) {
-      return Math.round(n * 100) / 100;
+    function getGroupedSubjects() {
+      const filtered = getFilteredGrades();
+      const map = new Map();
+
+      filtered.forEach(g => {
+        const key = g.subjectDesc.toLowerCase();
+        if (!map.has(key)) {
+          map.set(key, { key, name: g.subjectDesc, grades: [] });
+        }
+        map.get(key).grades.push(g);
+      });
+
+      const list = Array.from(map.values()).map(sub => {
+        // Ordina i voti dal più recente al meno recente o per data
+        const valid = sub.grades.filter(g => !g.isBlue && g.decimalValue !== null);
+        const avg = valid.length > 0
+          ? valid.reduce((acc, g) => acc + g.decimalValue, 0) / valid.length
+          : null;
+        return { ...sub, validGrades: valid, avg };
+      });
+
+      return list.sort((a, b) => a.name.localeCompare(b.name, 'it'));
+    }
+
+    function getColorScheme(avg) {
+      if (avg === null || isNaN(avg)) {
+        return { text: 'text-[#8E8E93]', stroke: '#D1D1D6' };
+      }
+      if (avg >= 6) {
+        return { text: 'text-[#248A3D]', stroke: '#34C759' };
+      }
+      if (avg >= 5.5) {
+        return { text: 'text-[#C96B00]', stroke: '#FF9500' };
+      }
+      return { text: 'text-[#D70015]', stroke: '#FF3B30' };
     }
 
     function formatAvg(n) {
-      if (n === null || isNaN(n)) return '--';
+      if (n === null || isNaN(n)) return '—';
       return n.toFixed(2).replace('.', ',');
     }
 
     function toTitleCase(str) {
       return str
         .toLowerCase()
-        .replace(/(?:^|\s|['"(\/-])\S/g, match => match.toUpperCase())
+        .replace(/(?:^|\s|['"(\/-])\S/g, m => m.toUpperCase())
         .replace(/\b(Di|E|Ed|In|Con|Su|Per|Tra|Fra|Del|Della|Delle|Dei|Degli|A|Al|Alla|Il|Lo|La|I|Gli|Le)\b/g, m => m.toLowerCase())
         .replace(/^./, c => c.toUpperCase());
     }
 
     function formatIsoDate(iso) {
-      if (!iso) return '';
+      if (!iso) return 'Data non disponibile';
       const parts = String(iso).split('-');
       if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
       return iso;
     }
 
-    function getFilteredGrades(subject) {
-      if (state.period === 'all') return subject.grades;
-      return subject.grades.filter(g => g.period === state.period);
-    }
-
-    function getSubjectAverage(subject) {
-      const valid = getFilteredGrades(subject).filter(g => !g.isBlue);
-      if (valid.length === 0) return null;
-      return valid.reduce((acc, g) => acc + g.value, 0) / valid.length;
-    }
-
-    function getColorScheme(avg) {
-      if (avg === null) return { text: 'text-[#8E8E93]', bg: 'bg-[#F2F2F7]', stroke: '#D1D1D6' };
-      if (avg >= 6) return { text: 'text-[#248A3D]', bg: 'bg-[#E8F8EE]', stroke: '#34C759' };
-      if (avg >= 5.5) return { text: 'text-[#C96B00]', bg: 'bg-[#FFF4E5]', stroke: '#FF9500' };
-      return { text: 'text-[#D70015]', bg: 'bg-[#FFEBEA]', stroke: '#FF3B30' };
-    }
-
-    function getNeededGrade(gradesArray, target) {
-      const n = gradesArray.length;
-      const sum = gradesArray.reduce((acc, g) => acc + g.value, 0);
-      return round2(target * (n + 1) - sum);
-    }
-
-    function uid() {
-      return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-    }
-
     // ==================== RENDER INTERFACCIA ====================
     function renderAll() {
-      renderHeaderStatus();
-      renderDashboard();
-      renderSubjects();
-    }
+      const isLoggedIn = Boolean(state.auth.token || state.grades.length > 0);
+      document.getElementById('loggedOutCard').classList.toggle('hidden', isLoggedIn);
+      document.getElementById('mainContent').classList.toggle('hidden', !isLoggedIn);
 
-    function renderHeaderStatus() {
-      const subtitle = document.getElementById('syncStatusSubtitle');
-      const label = document.getElementById('headerSyncLabel');
-      const banner = document.getElementById('loginBanner');
-
-      if (state.auth.token && state.auth.lastSync) {
-        const d = new Date(state.auth.lastSync);
-        const timeStr = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
-        const dateStr = d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit' });
-        const fullName = [state.auth.firstName, state.auth.lastName].filter(Boolean).join(' ');
-        subtitle.textContent = fullName
-          ? `${toTitleCase(fullName)} • Agg. ${dateStr} ${timeStr}`
-          : `Sincronizzato il ${dateStr} alle ${timeStr}`;
-        label.textContent = 'Aggiorna';
-        banner.classList.add('hidden');
-      } else {
-        subtitle.textContent = 'Non connesso a ClasseViva';
-        label.textContent = 'Accedi';
-        banner.classList.remove('hidden');
+      renderHeader();
+      if (isLoggedIn) {
+        const subjects = getGroupedSubjects();
+        renderSummary(subjects);
+        renderSubjectsList(subjects);
       }
     }
 
-    function renderDashboard() {
-      let subjectAvgs = [];
-      let allValidGrades = [];
-      let suffCount = 0;
-      let insuffCount = 0;
+    function renderHeader() {
+      const subtitle = document.getElementById('syncStatusSubtitle');
+      const label = document.getElementById('headerSyncLabel');
 
-      state.subjects.forEach(sub => {
-        const valid = getFilteredGrades(sub).filter(g => !g.isBlue);
-        allValidGrades = allValidGrades.concat(valid);
-        if (valid.length > 0) {
-          const avg = valid.reduce((a, b) => a + b.value, 0) / valid.length;
-          subjectAvgs.push(avg);
-          if (avg >= 6) suffCount++;
-          else insuffCount++;
-        }
-      });
+      if (state.auth.token && state.auth.lastSync) {
+        const d = new Date(state.auth.lastSync);
+        const dd = String(d.getDate()).padStart(2, '0');
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const hh = String(d.getHours()).padStart(2, '0');
+        const min = String(d.getMinutes()).padStart(2, '0');
+        const fullName = [state.auth.firstName, state.auth.lastName].filter(Boolean).join(' ');
+        subtitle.textContent = fullName
+          ? `${toTitleCase(fullName)} • Agg. ${dd}/${mm} ${hh}:${min}`
+          : `Agg. ${dd}/${mm} ${hh}:${min}`;
+        label.textContent = 'Aggiorna';
+      } else {
+        subtitle.textContent = 'Non connesso';
+        label.textContent = 'Accedi';
+      }
+    }
+
+    function renderSummary(subjects) {
+      const subjectAvgs = subjects.filter(s => s.avg !== null).map(s => s.avg);
+      const allValidGrades = subjects.flatMap(s => s.validGrades);
 
       const mediaDelleMedie = subjectAvgs.length > 0
         ? subjectAvgs.reduce((a, b) => a + b, 0) / subjectAvgs.length
         : null;
 
       const mediaGenerale = allValidGrades.length > 0
-        ? allValidGrades.reduce((a, b) => a + b.value, 0) / allValidGrades.length
+        ? allValidGrades.reduce((a, b) => a + b.decimalValue, 0) / allValidGrades.length
         : null;
+
+      const suffCount = subjectAvgs.filter(a => a >= 6).length;
+      const insuffCount = subjectAvgs.filter(a => a < 6).length;
 
       document.getElementById('mediaDelleMedieVal').textContent = formatAvg(mediaDelleMedie);
       document.getElementById('mediaGeneraleVal').textContent = formatAvg(mediaGenerale);
 
       const ring = document.getElementById('avgRing');
       const scheme = getColorScheme(mediaDelleMedie);
-      const circumference = 213.6;
+      const circumference = 2 * Math.PI * 34; // 213.63
       const pct = mediaDelleMedie !== null ? Math.min(Math.max(mediaDelleMedie / 10, 0), 1) : 0;
       ring.style.strokeDashoffset = circumference - (pct * circumference);
       ring.style.stroke = scheme.stroke;
@@ -950,136 +888,263 @@
       document.getElementById('statInsuff').textContent = insuffCount;
     }
 
-    function renderSubjects() {
+    function renderSubjectsList(subjects) {
       const container = document.getElementById('subjectsList');
-      const emptyState = document.getElementById('emptyState');
+      const emptyEl = document.getElementById('emptyPeriodState');
 
-      if (state.subjects.length === 0) {
+      // Filtra le materie visibili (se showBlueGrades è false, nasconde materie che hanno solo voti blu)
+      const visibleSubjects = subjects.filter(sub => {
+        const displayGrades = state.showBlueGrades ? sub.grades : sub.validGrades;
+        return displayGrades.length > 0;
+      });
+
+      if (visibleSubjects.length === 0) {
         container.innerHTML = '';
-        emptyState.classList.remove('hidden');
+        emptyEl.classList.remove('hidden');
         return;
       }
 
-      emptyState.classList.add('hidden');
-      container.innerHTML = state.subjects.map(sub => {
-        const filtered = getFilteredGrades(sub);
-        const valid = filtered.filter(g => !g.isBlue);
-        const avg = getSubjectAverage(sub);
-        const scheme = getColorScheme(avg);
-        const isExpanded = state.expandedSubjectId === sub.id;
+      emptyEl.classList.add('hidden');
+      const smallR = 21;
+      const smallCirc = 2 * Math.PI * smallR; // ~131.95
 
-        const pillsHtml = filtered.length > 0
-          ? filtered.map(g => {
-              let pillClass = 'bg-[#E8F8EE] text-[#248A3D]';
-              if (g.isBlue) pillClass = 'bg-[#E5F1FF] text-[#007AFF]';
-              else if (g.value < 6) pillClass = 'bg-[#FFEBEA] text-[#D70015]';
-              return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${pillClass}">${escapeHtml(g.label)}</span>`;
-            }).join('')
-          : `<span class="text-xs text-[#AEAEB2] italic">Nessun voto in questo periodo</span>`;
+      container.innerHTML = visibleSubjects.map(sub => {
+        const displayGrades = state.showBlueGrades ? sub.grades : sub.validGrades;
+        const scheme = getColorScheme(sub.avg);
+        const pct = sub.avg !== null ? Math.min(Math.max(sub.avg / 10, 0), 1) : 0;
+        const dashOffset = smallCirc - (pct * smallCirc);
 
-        let expandedHtml = '';
-        if (isExpanded) {
-          const targets = [6, 7, 8];
-          const simBadges = targets.map(t => {
-            const needed = getNeededGrade(valid, t);
-            let msg = '';
-            if (avg !== null && avg >= t) {
-              msg = `<span class="text-[#248A3D] font-semibold">Già raggiunto ✓</span>`;
-            } else if (needed > 10) {
-              msg = `<span class="text-[#D70015] font-semibold">&gt; 10 (servono più voti)</span>`;
-            } else {
-              msg = `<span class="text-[#007AFF] font-bold">serve ${formatAvg(Math.max(needed, 0))}</span>`;
-            }
-            return `
-              <div class="flex items-center justify-between text-xs py-1">
-                <span class="text-[#3A3A3C]">Per arrivare a <strong>${t}</strong>:</span>
-                ${msg}
-              </div>
-            `;
-          }).join('');
-
-          const gradesDetailHtml = filtered.length > 0
-            ? filtered.map(g => {
-                let dotColor = g.isBlue ? 'bg-[#007AFF]' : (g.value >= 6 ? 'bg-[#34C759]' : 'bg-[#FF3B30]');
-                return `
-                  <div class="flex items-start justify-between gap-2 py-2.5 border-b border-[#F2F2F7] last:border-0">
-                    <div class="flex items-start gap-2.5 min-w-0">
-                      <span class="w-2.5 h-2.5 rounded-full mt-1.5 flex-shrink-0 ${dotColor}"></span>
-                      <div class="min-w-0">
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                          <span class="text-sm font-bold text-black">${escapeHtml(g.label)}</span>
-                          ${g.isBlue ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-[#E5F1FF] text-[#007AFF]">Blu • No media</span>' : ''}
-                          ${g.date ? `<span class="text-[11px] text-[#8E8E93]">${escapeHtml(g.date)}</span>` : ''}
-                        </div>
-                        ${g.note ? `<div class="text-xs text-[#636366] mt-0.5 leading-snug">${escapeHtml(g.note)}</div>` : ''}
-                      </div>
-                    </div>
-                    <button onclick="deleteGrade('${sub.id}', '${g.id}')" class="text-xs font-semibold text-[#FF3B30] px-2 py-1 rounded-lg active:bg-[#FFEBEA] flex-shrink-0">
-                      Elimina
-                    </button>
-                  </div>
-                `;
-              }).join('')
-            : `<p class="text-xs text-[#8E8E93] py-2">Nessun voto in questo periodo.</p>`;
-
-          expandedHtml = `
-            <div class="mt-3 pt-3 border-t border-[#F2F2F7] space-y-3">
-              <div>
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Dettaglio Voti (${filtered.length})</div>
-                ${gradesDetailHtml}
-              </div>
-              <div class="bg-[#F2F2F7] rounded-xl p-3">
-                <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Simulatore Rapido</div>
-                ${simBadges}
-              </div>
-              <div class="flex justify-end">
-                <button onclick="deleteSubject('${sub.id}')" class="text-xs font-semibold text-[#FF3B30] px-3 py-1.5 rounded-lg active:bg-[#FFEBEA]">
-                  Elimina materia
-                </button>
-              </div>
-            </div>
+        const pillsHtml = displayGrades.map(g => {
+          let pillStyle = 'bg-[#E8F8EE] text-[#248A3D]';
+          if (g.isBlue) {
+            pillStyle = 'bg-[#E5F1FF] text-[#007AFF]';
+          } else if (g.decimalValue < 6) {
+            pillStyle = 'bg-[#FFEBEA] text-[#D70015]';
+          }
+          return `
+            <button type="button" onclick="openGradeDetail('${escapeHtml(g.id)}')" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${pillStyle} active:scale-95 transition">
+              ${escapeHtml(g.displayValue)}
+            </button>
           `;
-        }
+        }).join('');
 
         return `
-          <article class="ios-card p-4 transition">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex-1 min-w-0 cursor-pointer" onclick="toggleExpand('${sub.id}')">
-                <div class="flex items-center gap-2">
-                  <h3 class="text-base font-bold text-black truncate">${escapeHtml(sub.name)}</h3>
-                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold flex-shrink-0 ${scheme.bg} ${scheme.text}">
-                    ${formatAvg(avg)}
-                  </span>
-                </div>
-                <div class="flex flex-wrap gap-1.5 mt-2">
-                  ${pillsHtml}
-                </div>
+          <article class="ios-card p-4 flex items-center justify-between gap-3">
+            <!-- Lato sinistro: Nome materia + pillole voti -->
+            <div class="min-w-0 flex-1">
+              <h3 class="text-[15px] font-bold text-black leading-snug break-words">${escapeHtml(sub.name)}</h3>
+              <div class="flex flex-wrap gap-1.5 mt-2">
+                ${pillsHtml}
               </div>
-
-              <button onclick="openAddGrade('${sub.id}')" aria-label="Aggiungi voto manuale" class="w-10 h-10 rounded-full bg-[#F2F2F7] text-[#007AFF] flex items-center justify-center flex-shrink-0 active:scale-90 transition">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-                </svg>
-              </button>
             </div>
-            ${expandedHtml}
+
+            <!-- Lato destro: Cerchio media materia (~52px) -->
+            <div class="relative w-[52px] h-[52px] flex-shrink-0 flex items-center justify-center">
+              <svg class="w-[52px] h-[52px] -rotate-90" viewBox="0 0 52 52">
+                <circle cx="26" cy="26" r="${smallR}" fill="none" stroke="#F2F2F7" stroke-width="4.5"></circle>
+                <circle cx="26" cy="26" r="${smallR}" fill="none" stroke="${scheme.stroke}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${smallCirc.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"></circle>
+              </svg>
+              <span class="absolute text-[12px] font-bold tracking-tight ${sub.avg !== null ? 'text-black' : 'text-[#8E8E93]'}">
+                ${formatAvg(sub.avg)}
+              </span>
+            </div>
           </article>
         `;
       }).join('');
     }
 
-    // ==================== AZIONI UTENTE ====================
+    // ==================== DETTAGLIO VOTO ====================
+    function openGradeDetail(gradeId) {
+      const g = state.grades.find(item => item.id === gradeId);
+      if (!g) return;
+
+      document.getElementById('detailSubject').textContent = g.subjectDesc;
+      const periodLabel = g.periodPos >= 2 ? '2° Periodo' : '1° Periodo';
+      document.getElementById('detailMeta').textContent = `${formatIsoDate(g.evtDate)} • ${periodLabel}`;
+
+      const badge = document.getElementById('detailBadge');
+      badge.textContent = g.displayValue;
+      if (g.isBlue) {
+        badge.className = 'px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0 bg-[#E5F1FF] text-[#007AFF]';
+      } else if (g.decimalValue >= 6) {
+        badge.className = 'px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0 bg-[#E8F8EE] text-[#248A3D]';
+      } else {
+        badge.className = 'px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0 bg-[#FFEBEA] text-[#D70015]';
+      }
+
+      document.getElementById('detailBlueNotice').classList.toggle('hidden', !g.isBlue);
+      document.getElementById('detailNotes').textContent = g.notesForFamily || 'Nessuna nota inserita dal docente.';
+
+      openSheet('gradeDetailSheet');
+    }
+
+    // ==================== SIMULATORE ====================
+    function openSimulator() {
+      const subjects = getGroupedSubjects();
+      if (subjects.length === 0) {
+        showToast('Nessuna materia disponibile nel periodo selezionato');
+        return;
+      }
+
+      const select = document.getElementById('simSubjectSelect');
+      select.innerHTML = subjects.map(s => `<option value="${escapeHtml(s.key)}">${escapeHtml(s.name)}</option>`).join('');
+
+      simState.subjectKey = subjects[0].key;
+      simState.hypoGrades = [];
+      setSimMode('target');
+      setSimTestsCount(1);
+      setSimTarget(8);
+      onSimSubjectChange();
+      openSheet('simulatorSheet');
+    }
+
+    function onSimSubjectChange() {
+      simState.subjectKey = document.getElementById('simSubjectSelect').value;
+      simState.hypoGrades = [];
+      updateSimulatorUI();
+    }
+
+    function setSimMode(mode) {
+      simState.mode = mode;
+      document.querySelectorAll('#simModeSelector button').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+      document.getElementById('simTargetPane').classList.toggle('hidden', mode !== 'target');
+      document.getElementById('simHypoPane').classList.toggle('hidden', mode !== 'hypo');
+      updateSimulatorUI();
+    }
+
+    function setSimTarget(val) {
+      simState.targetAvg = parseFloat(val);
+      document.getElementById('simTargetRange').value = simState.targetAvg;
+      document.getElementById('simTargetValDisplay').textContent = formatAvg(simState.targetAvg);
+      updateSimulatorUI();
+    }
+
+    function setSimTestsCount(n) {
+      simState.testsCount = n;
+      document.querySelectorAll('#simTestsCountGroup button').forEach(btn => {
+        const active = Number(btn.dataset.tests) === n;
+        btn.className = `w-9 h-8 rounded-lg text-xs font-bold ${active ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] text-[#3A3A3C]'}`;
+      });
+      updateSimulatorUI();
+    }
+
+    function addHypoGrade() {
+      const input = document.getElementById('hypoInput');
+      const val = parseFloat(String(input.value).replace(',', '.'));
+      if (isNaN(val) || val < 1 || val > 10) {
+        showToast('Inserisci un voto tra 1 e 10');
+        return;
+      }
+      simState.hypoGrades.push(val);
+      input.value = '';
+      updateSimulatorUI();
+    }
+
+    function quickAddHypo(val) {
+      simState.hypoGrades.push(val);
+      updateSimulatorUI();
+    }
+
+    function removeHypoGrade(index) {
+      simState.hypoGrades.splice(index, 1);
+      updateSimulatorUI();
+    }
+
+    function updateSimulatorUI() {
+      const subjects = getGroupedSubjects();
+      const sub = subjects.find(s => s.key === simState.subjectKey);
+      if (!sub) return;
+
+      const currentBadge = document.getElementById('simCurrentAvgBadge');
+      currentBadge.textContent = sub.avg !== null ? `Media attuale: ${formatAvg(sub.avg)}` : 'Nessun voto valido';
+
+      // --- MODALITÀ A: Obiettivo Media ---
+      const targetBox = document.getElementById('simTargetResult');
+      const n = sub.validGrades.length;
+      const sum = sub.validGrades.reduce((a, g) => a + g.decimalValue, 0);
+      const k = simState.testsCount;
+      const goal = simState.targetAvg;
+
+      // (sum + k * x) / (n + k) = goal => x = (goal * (n + k) - sum) / k
+      const needed = (goal * (n + k) - sum) / k;
+      const testsLabel = k === 1 ? 'nella prossima verifica' : `di media nelle prossime ${k} verifiche`;
+
+      if (sub.avg !== null && sub.avg >= goal) {
+        targetBox.innerHTML = `
+          <div class="text-xs font-semibold uppercase text-[#248A3D] mb-1">Obiettivo già raggiunto</div>
+          <div class="text-3xl font-bold text-[#248A3D]">${formatAvg(sub.avg)}</div>
+          <p class="text-xs text-[#8E8E93] mt-2">Puoi prendere anche <strong>${formatAvg(Math.max(needed, 1))}</strong> ${testsLabel} per restare a ${formatAvg(goal)}.</p>
+        `;
+      } else if (needed > 10) {
+        targetBox.innerHTML = `
+          <div class="text-xs font-semibold uppercase text-[#D70015] mb-1">Non raggiungibile con ${k} ${k === 1 ? 'voto' : 'voti'}</div>
+          <div class="text-2xl font-bold text-[#D70015]">Servirebbe ${formatAvg(needed)}</div>
+          <p class="text-xs text-[#8E8E93] mt-2">Prova ad aumentare il numero di verifiche o abbassare leggermente l'obiettivo.</p>
+        `;
+      } else {
+        targetBox.innerHTML = `
+          <div class="text-xs font-semibold uppercase text-[#8E8E93] mb-1">Ti serve prendere</div>
+          <div class="text-4xl font-bold text-[#007AFF]">${formatAvg(Math.max(needed, 1))}</div>
+          <p class="text-xs text-[#8E8E93] mt-2">${testsLabel} per arrivare a <strong>${formatAvg(goal)}</strong> in ${escapeHtml(sub.name)}.</p>
+        `;
+      }
+
+      // --- MODALITÀ B: Voti Ipotetici ---
+      const hypoList = document.getElementById('hypoList');
+      if (simState.hypoGrades.length === 0) {
+        hypoList.innerHTML = `<span class="text-xs text-[#AEAEB2] italic">Nessun voto ipotetico aggiunto</span>`;
+      } else {
+        hypoList.innerHTML = simState.hypoGrades.map((v, idx) => `
+          <button type="button" onclick="removeHypoGrade(${idx})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${v >= 6 ? 'bg-[#E8F8EE] text-[#248A3D]' : 'bg-[#FFEBEA] text-[#D70015]'}">
+            <span>${formatAvg(v)}</span>
+            <span class="opacity-60">×</span>
+          </button>
+        `).join('');
+      }
+
+      const hypoSum = simState.hypoGrades.reduce((a, b) => a + b, 0);
+      const newCount = n + simState.hypoGrades.length;
+      const newSubAvg = newCount > 0 ? (sum + hypoSum) / newCount : null;
+
+      // Calcola nuova Media delle Medie
+      const currentAvgs = subjects.filter(s => s.avg !== null).map(s => s.avg);
+      const oldOverall = currentAvgs.length > 0 ? currentAvgs.reduce((a, b) => a + b, 0) / currentAvgs.length : null;
+
+      const simulatedAvgs = subjects.map(s => (s.key === sub.key ? newSubAvg : s.avg)).filter(a => a !== null);
+      const newOverall = simulatedAvgs.length > 0 ? simulatedAvgs.reduce((a, b) => a + b, 0) / simulatedAvgs.length : null;
+
+      const subDiff = (newSubAvg !== null && sub.avg !== null) ? newSubAvg - sub.avg : 0;
+      const overallDiff = (newOverall !== null && oldOverall !== null) ? newOverall - oldOverall : 0;
+
+      document.getElementById('simHypoResult').innerHTML = `
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div class="bg-[#F2F2F7] rounded-xl p-3">
+            <div class="text-[11px] font-semibold uppercase text-[#8E8E93]">Nuova media materia</div>
+            <div class="text-2xl font-bold text-black mt-0.5">${formatAvg(newSubAvg)}</div>
+            <div class="text-xs font-semibold mt-0.5 ${subDiff >= 0 ? 'text-[#248A3D]' : 'text-[#D70015]'}">
+              ${subDiff === 0 ? 'Invariata' : `${subDiff > 0 ? '+' : ''}${formatAvg(subDiff)}`}
+            </div>
+          </div>
+          <div class="bg-[#F2F2F7] rounded-xl p-3">
+            <div class="text-[11px] font-semibold uppercase text-[#8E8E93]">Media delle medie</div>
+            <div class="text-2xl font-bold text-black mt-0.5">${formatAvg(newOverall)}</div>
+            <div class="text-xs font-semibold mt-0.5 ${overallDiff >= 0 ? 'text-[#248A3D]' : 'text-[#D70015]'}">
+              ${overallDiff === 0 ? 'Invariata' : `${overallDiff > 0 ? '+' : ''}${formatAvg(overallDiff)}`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ==================== IMPOSTAZIONI & AZIONI UI ====================
     function setPeriod(p) {
       state.period = p;
       document.querySelectorAll('#periodSelector button').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.period === p);
       });
       renderAll();
-    }
-
-    function toggleExpand(subjectId) {
-      state.expandedSubjectId = state.expandedSubjectId === subjectId ? null : subjectId;
-      renderSubjects();
     }
 
     function openLoginSheet() {
@@ -1090,203 +1155,16 @@
       openSheet('loginSheet');
     }
 
-    function openLoginFromSettings() {
-      closeSheet('settingsSheet');
-      setTimeout(openLoginSheet, 150);
-    }
-
-    function handleAddSubject(e) {
-      e.preventDefault();
-      const input = document.getElementById('newSubjectName');
-      const name = input.value.trim();
-      if (!name) return;
-
-      if (state.subjects.some(s => s.name.toLowerCase() === name.toLowerCase())) {
-        showToast('Questa materia esiste già');
-        return;
-      }
-
-      state.subjects.push({ id: uid(), name, grades: [] });
-      saveState();
-      input.value = '';
-      closeSheet('addSubjectSheet');
-      renderAll();
-      showToast(`Materia "${name}" aggiunta`);
-    }
-
-    function deleteSubject(subjectId) {
-      state.subjects = state.subjects.filter(s => s.id !== subjectId);
-      if (state.expandedSubjectId === subjectId) state.expandedSubjectId = null;
-      saveState();
-      renderAll();
-      showToast('Materia eliminata');
-    }
-
-    function openAddGrade(subjectId) {
-      const sub = state.subjects.find(s => s.id === subjectId);
-      if (!sub) return;
-      document.getElementById('gradeSubjectId').value = subjectId;
-      document.getElementById('addGradeSubjectTitle').textContent = sub.name;
-      document.getElementById('gradeInput').value = '';
-      document.getElementById('gradeIsBlue').checked = false;
-      selectGradePeriod(state.period === '2' ? '2' : '1');
-      updateGradePreview();
-      openSheet('addGradeSheet');
-    }
-
-    function quickSetBase(num) {
-      document.getElementById('gradeInput').value = num;
-      updateGradePreview();
-    }
-
-    function quickApplyMod(mod) {
-      const input = document.getElementById('gradeInput');
-      let val = input.value.trim().replace(/[+\-½]$/, '');
-      if (!val) val = '6';
-      input.value = val + mod;
-      updateGradePreview();
-    }
-
-    function selectGradePeriod(p) {
-      selectedGradePeriod = p;
-      document.querySelectorAll('#gradePeriodGroup button').forEach(btn => {
-        const active = btn.dataset.gperiod === p;
-        btn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold ${active ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] text-[#3A3A3C]'}`;
-      });
-    }
-
-    function updateGradePreview() {
-      const raw = document.getElementById('gradeInput').value;
-      const isBlue = document.getElementById('gradeIsBlue').checked;
-      const badge = document.getElementById('gradePreviewBadge');
-      const parsed = parseItalianGrade(raw);
-
-      if (parsed === null) {
-        badge.textContent = '= --';
-        badge.className = 'px-3 py-1.5 rounded-xl bg-[#F2F2F7] text-sm font-bold text-[#8E8E93] whitespace-nowrap';
-      } else {
-        badge.textContent = `= ${formatAvg(parsed)}`;
-        if (isBlue) badge.className = 'px-3 py-1.5 rounded-xl bg-[#E5F1FF] text-sm font-bold text-[#007AFF] whitespace-nowrap';
-        else if (parsed >= 6) badge.className = 'px-3 py-1.5 rounded-xl bg-[#E8F8EE] text-sm font-bold text-[#248A3D] whitespace-nowrap';
-        else badge.className = 'px-3 py-1.5 rounded-xl bg-[#FFEBEA] text-sm font-bold text-[#D70015] whitespace-nowrap';
-      }
-    }
-
-    function handleAddGrade(e) {
-      e.preventDefault();
-      const subjectId = document.getElementById('gradeSubjectId').value;
-      const raw = document.getElementById('gradeInput').value.trim();
-      const isBlue = document.getElementById('gradeIsBlue').checked;
-      const value = parseItalianGrade(raw);
-
-      if (value === null) {
-        showToast('Formato voto non valido');
-        return;
-      }
-
-      const sub = state.subjects.find(s => s.id === subjectId);
-      if (!sub) return;
-
-      sub.grades.unshift({
-        id: uid(),
-        label: raw,
-        value,
-        period: selectedGradePeriod,
-        isBlue,
-        date: new Date().toLocaleDateString('it-IT'),
-        note: 'Inserito manualmente'
-      });
-
-      saveState();
-      closeSheet('addGradeSheet');
-      renderAll();
-      showToast(`Voto ${raw} aggiunto`);
-    }
-
-    function deleteGrade(subjectId, gradeId) {
-      const sub = state.subjects.find(s => s.id === subjectId);
-      if (!sub) return;
-      sub.grades = sub.grades.filter(g => g.id !== gradeId);
-      saveState();
-      renderAll();
-      showToast('Voto eliminato');
-    }
-
-    // ==================== SIMULATORE OBIETTIVO ====================
-    function openSimulator() {
-      const select = document.getElementById('simTargetSubject');
-      let options = `<option value="__general__">Media Generale (tutti i voti)</option>`;
-      state.subjects.forEach(s => {
-        options += `<option value="${s.id}">${escapeHtml(s.name)}</option>`;
-      });
-      select.innerHTML = options;
-      setSimGoal(6);
-      openSheet('simulatorSheet');
-    }
-
-    function setSimGoal(val) {
-      const num = parseFloat(val);
-      document.getElementById('simGoalRange').value = num;
-      document.getElementById('simGoalDisplay').textContent = num.toFixed(2).replace('.', ',');
-      calculateSimulation();
-    }
-
-    function calculateSimulation() {
-      const targetId = document.getElementById('simTargetSubject').value;
-      const goal = parseFloat(document.getElementById('simGoalRange').value);
-      const resultCard = document.getElementById('simResultCard');
-
-      let grades = [];
-      let label = 'Media Generale';
-
-      if (targetId === '__general__') {
-        state.subjects.forEach(s => {
-          grades = grades.concat(getFilteredGrades(s).filter(g => !g.isBlue));
-        });
-      } else {
-        const sub = state.subjects.find(s => s.id === targetId);
-        if (sub) {
-          label = sub.name;
-          grades = getFilteredGrades(sub).filter(g => !g.isBlue);
-        }
-      }
-
-      if (grades.length === 0) {
-        resultCard.innerHTML = `
-          <div class="text-sm text-[#8E8E93]">Nessun voto valido per <strong>${escapeHtml(label)}</strong>.</div>
-          <div class="text-xl font-bold text-[#007AFF] mt-1">Ti basta prendere ${formatAvg(goal)}</div>
-        `;
-        return;
-      }
-
-      const currentAvg = grades.reduce((a, b) => a + b.value, 0) / grades.length;
-      const needed = getNeededGrade(grades, goal);
-
-      if (currentAvg >= goal) {
-        resultCard.innerHTML = `
-          <div class="text-xs font-semibold uppercase text-[#248A3D] mb-1">Obiettivo già raggiunto!</div>
-          <div class="text-3xl font-bold text-[#248A3D]">${formatAvg(currentAvg)}</div>
-          <p class="text-xs text-[#8E8E93] mt-2">Puoi permetterti anche un <strong>${formatAvg(Math.max(needed, 0))}</strong> alla prossima verifica per restare a ${formatAvg(goal)}.</p>
-        `;
-      } else if (needed > 10) {
-        resultCard.innerHTML = `
-          <div class="text-xs font-semibold uppercase text-[#D70015] mb-1">Serve più di un voto</div>
-          <div class="text-2xl font-bold text-[#D70015]">Servirebbe ${formatAvg(needed)}</div>
-          <p class="text-xs text-[#8E8E93] mt-2">Media attuale: ${formatAvg(currentAvg)}. Con una sola verifica non basta, punta a più voti alti!</p>
-        `;
-      } else {
-        resultCard.innerHTML = `
-          <div class="text-xs font-semibold uppercase text-[#8E8E93] mb-1">Alla prossima verifica ti serve</div>
-          <div class="text-4xl font-bold text-[#007AFF]">${formatAvg(needed)}</div>
-          <p class="text-xs text-[#8E8E93] mt-2">Media attuale in ${escapeHtml(label)}: <strong>${formatAvg(currentAvg)}</strong> (${grades.length} voti)</p>
-        `;
-      }
-    }
-
-    // ==================== IMPOSTAZIONI & UTILITY UI ====================
     function openSettings() {
       document.getElementById('proxyUrlInput').value = getCleanProxyUrl();
+      document.getElementById('toggleShowBlue').checked = state.showBlueGrades;
       openSheet('settingsSheet');
+    }
+
+    function handleToggleBlueGrades() {
+      state.showBlueGrades = document.getElementById('toggleShowBlue').checked;
+      saveState();
+      renderAll();
     }
 
     function saveProxyUrl() {
@@ -1307,29 +1185,19 @@
       showToast('URL Proxy ripristinato');
     }
 
+    function openLoginFromSettings() {
+      closeSheet('settingsSheet');
+      setTimeout(openLoginSheet, 150);
+    }
+
     function logoutAccount() {
       state.auth = { token: null, ident: null, studentId: null, firstName: '', lastName: '', lastSync: null };
       state.savedCreds = { uid: '', pass: '' };
+      state.grades = [];
       saveState();
       closeSheet('settingsSheet');
       renderAll();
       showToast('Logout effettuato');
-    }
-
-    function openConfirmClear() {
-      closeSheet('settingsSheet');
-      setTimeout(() => openSheet('confirmClearSheet'), 150);
-    }
-
-    function clearAllData() {
-      state.subjects = [];
-      state.expandedSubjectId = null;
-      state.auth = { token: null, ident: null, studentId: null, firstName: '', lastName: '', lastSync: null };
-      state.savedCreds = { uid: '', pass: '' };
-      saveState();
-      closeSheet('confirmClearSheet');
-      renderAll();
-      showToast('Tutti i dati sono stati svuotati');
     }
 
     function showLoginError(msg) {
@@ -1352,8 +1220,7 @@
 
     function setSyncingVisual(syncing) {
       isSyncing = syncing;
-      const icon = document.getElementById('syncIcon');
-      icon.classList.toggle('animate-spin-fast', syncing);
+      document.getElementById('syncIcon').classList.toggle('animate-spin-fast', syncing);
     }
 
     function openSheet(id) {
@@ -1374,7 +1241,7 @@
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
     }
 
     function escapeHtml(str) {
