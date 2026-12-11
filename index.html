@@ -1,1357 +1,1467 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="MediaViva" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%2334C759'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='14'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='%23FFFFFF' stroke-width='14' stroke-linecap='round' stroke-dasharray='260 327' transform='rotate(-90 90 90)'/%3E%3Ctext x='90' y='103' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='44' font-weight='800' fill='%23FFFFFF'%3EMV%3C/text%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23007AFF'/%3E%3Cstop offset='100%25' stop-color='%2334C759'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='rgba(255,255,255,0.28)' stroke-width='14'/%3E%3Ccircle cx='90' cy='90' r='52' fill='none' stroke='%23FFFFFF' stroke-width='14' stroke-linecap='round' stroke-dasharray='260 327' transform='rotate(-90 90 90)'/%3E%3Ctext x='90' y='103' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='44' font-weight='800' fill='%23FFFFFF'%3EMV%3C/text%3E%3C/svg%3E" />
-  <title>MediaViva</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <style>
-    :root {
-      --ios-bg: #F2F2F7;
-      --ios-card: #FFFFFF;
-      --ios-blue: #007AFF;
-      --ios-green: #34C759;
-      --ios-orange: #FF9500;
-      --ios-red: #FF3B30;
-      --ios-gray: #8E8E93;
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="MediaViva" />
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' fill='%23007AFF'/%3E%3Ccircle cx='90' cy='90' r='54' fill='none' stroke='rgba(255,255,255,0.25)' stroke-width='14'/%3E%3Ccircle cx='90' cy='90' r='54' fill='none' stroke='%23FFFFFF' stroke-width='14' stroke-linecap='round' stroke-dasharray='265 340' transform='rotate(-90 90 90)'/%3E%3Ctext x='90' y='105' text-anchor='middle' font-family='-apple-system,BlinkMacSystemFont,sans-serif' font-size='52' font-weight='800' fill='%23FFFFFF'%3E8%2C5%3C/text%3E%3C/svg%3E" />
+<title>MediaViva</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+:root {
+--ios-bg: #F2F2F7;
+--ios-card: #FFFFFF;
+--ios-blue: #007AFF;
+--ios-green: #34C759;
+--ios-orange: #FF9500;
+--ios-red: #FF3B30;
+--ios-gray: #8E8E93;
+}
 
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
+* {
+-webkit-tap-highlight-color: transparent;
+box-sizing: border-box;
+}
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
-      background-color: var(--ios-bg);
-      color: #1C1C1E;
-      margin: 0;
-      padding: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: max(28px, env(safe-area-inset-bottom));
-    }
+body {
+font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+background-color: var(--ios-bg);
+color: #1C1C1E;
+margin: 0;
+padding: 0;
+min-height: 100vh;
+overflow-x: hidden;
+-webkit-font-smoothing: antialiased;
+padding-top: env(safe-area-inset-top);
+padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
 
-    .ios-card {
-      background: var(--ios-card);
-      border-radius: 18px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
-    }
+.ios-card {
+background: var(--ios-card);
+border-radius: 18px;
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 4px 12px rgba(0, 0, 0, 0.02);
+}
 
-    /* Segmented Control iOS */
-    .ios-segmented {
-      background: rgba(118, 118, 128, 0.12);
-      border-radius: 11px;
-      padding: 2.5px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-    }
+/* Segmented Control iOS */
+.ios-segmented {
+background: rgba(118, 118, 128, 0.12);
+border-radius: 11px;
+padding: 2.5px;
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+}
 
-    .ios-segmented-2 {
-      grid-template-columns: repeat(2, 1fr);
-    }
+.ios-segmented-2 {
+grid-template-columns: repeat(2, 1fr);
+}
 
-    .ios-segmented button {
-      border-radius: 8.5px;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 4px;
-      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
-      color: #3A3A3C;
-    }
+.ios-segmented button {
+border-radius: 8.5px;
+font-size: 13px;
+font-weight: 600;
+padding: 7px 4px;
+transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+color: #3A3A3C;
+}
 
-    .ios-segmented button.active {
-      background: #FFFFFF;
-      color: #000000;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
-    }
+.ios-segmented button.active {
+background: #FFFFFF;
+color: #000000;
+box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.06);
+}
 
-    /* Switch Toggle iOS */
-    .ios-switch {
-      position: relative;
-      display: inline-block;
-      width: 51px;
-      height: 31px;
-      flex-shrink: 0;
-    }
+/* Switch Toggle iOS */
+.ios-switch {
+position: relative;
+display: inline-block;
+width: 51px;
+height: 31px;
+flex-shrink: 0;
+}
 
-    .ios-switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
+.ios-switch input {
+opacity: 0;
+width: 0;
+height: 0;
+}
 
-    .ios-slider {
-      position: absolute;
-      cursor: pointer;
-      inset: 0;
-      background-color: #E9E9EA;
-      transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      border-radius: 31px;
-    }
+.ios-slider {
+position: absolute;
+cursor: pointer;
+inset: 0;
+background-color: #E9E9EA;
+transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+border-radius: 31px;
+}
 
-    .ios-slider:before {
-      position: absolute;
-      content: "";
-      height: 27px;
-      width: 27px;
-      left: 2px;
-      bottom: 2px;
-      background-color: #FFFFFF;
-      transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      border-radius: 50%;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
+.ios-slider:before {
+position: absolute;
+content: "";
+height: 27px;
+width: 27px;
+left: 2px;
+bottom: 2px;
+background-color: #FFFFFF;
+transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+border-radius: 50%;
+box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
 
-    .ios-switch input:checked + .ios-slider {
-      background-color: #007AFF;
-    }
+.ios-switch input:checked + .ios-slider {
+background-color: #34C759;
+}
 
-    .ios-switch input:checked + .ios-slider:before {
-      transform: translateX(20px);
-    }
+.ios-switch input:checked + .ios-slider:before {
+transform: translateX(20px);
+}
 
-    /* Bottom Sheet iOS */
-    .sheet-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(3px);
-      -webkit-backdrop-filter: blur(3px);
-      z-index: 50;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
+/* Bottom Sheet iOS */
+.sheet-backdrop {
+position: fixed;
+inset: 0;
+background: rgba(0, 0, 0, 0.35);
+backdrop-filter: blur(3px);
+-webkit-backdrop-filter: blur(3px);
+z-index: 50;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.25s ease;
+display: flex;
+align-items: flex-end;
+justify-content: center;
+}
 
-    .sheet-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+.sheet-backdrop.open {
+opacity: 1;
+pointer-events: auto;
+}
 
-    .sheet-panel {
-      background: #F2F2F7;
-      width: 100%;
-      max-width: 500px;
-      max-height: 90vh;
-      border-top-left-radius: 22px;
-      border-top-right-radius: 22px;
-      transform: translateY(100%);
-      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-      overflow-y: auto;
-      padding-bottom: max(22px, env(safe-area-inset-bottom));
-    }
+.sheet-panel {
+background: #F2F2F7;
+width: 100%;
+max-width: 500px;
+max-height: 90vh;
+border-top-left-radius: 22px;
+border-top-right-radius: 22px;
+transform: translateY(100%);
+transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+overflow-y: auto;
+padding-bottom: max(22px, env(safe-area-inset-bottom));
+}
 
-    .sheet-backdrop.open .sheet-panel {
-      transform: translateY(0);
-    }
+.sheet-backdrop.open .sheet-panel {
+transform: translateY(0);
+}
 
-    /* Toast notifica */
-    .ios-toast {
-      position: fixed;
-      top: max(16px, env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%) translateY(-120px);
-      background: rgba(28, 28, 30, 0.94);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      color: #FFFFFF;
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 500;
-      z-index: 100;
-      transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
-      max-width: 90vw;
-      text-align: center;
-    }
+/* Toast notifica */
+.ios-toast {
+position: fixed;
+top: max(16px, env(safe-area-inset-top));
+left: 50%;
+transform: translateX(-50%) translateY(-120px);
+background: rgba(28, 28, 30, 0.94);
+backdrop-filter: blur(10px);
+-webkit-backdrop-filter: blur(10px);
+color: #FFFFFF;
+padding: 10px 18px;
+border-radius: 999px;
+font-size: 13px;
+font-weight: 500;
+z-index: 100;
+transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+max-width: 90vw;
+text-align: center;
+}
 
-    .ios-toast.show {
-      transform: translateX(-50%) translateY(0);
-    }
+.ios-toast.show {
+transform: translateX(-50%) translateY(0);
+}
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-    .animate-spin-fast {
-      animation: spin 0.8s linear infinite;
-    }
-  </style>
+@keyframes spin {
+to { transform: rotate(360deg); }
+}
+.animate-spin-fast {
+animation: spin 0.8s linear infinite;
+}
+</style>
 </head>
 <body>
 
-  <!-- Toast di notifica -->
-  <div id="toast" class="ios-toast" role="status" aria-live="polite"></div>
-
-  <!-- Contenitore principale centrato -->
-  <div class="max-w-lg mx-auto px-4 pt-4">
-
-    <!-- 1. Top Header -->
-    <header class="flex items-center justify-between gap-2 mb-4">
-      <div class="min-w-0">
-        <h1 class="text-3xl font-bold tracking-tight text-black leading-tight">MediaViva</h1>
-        <p id="syncStatusSubtitle" class="text-xs text-[#8E8E93] font-medium truncate mt-0.5">Non connesso</p>
-      </div>
-      <div class="flex items-center gap-2 flex-shrink-0">
-        <!-- Pulsante Aggiorna / Accedi -->
-        <button id="headerSyncBtn" onclick="handleHeaderSyncClick()" class="h-10 px-3.5 rounded-full bg-[#007AFF] text-white shadow-sm flex items-center gap-1.5 text-xs font-semibold active:scale-95 transition">
-          <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-          </svg>
-          <span id="headerSyncLabel">Aggiorna</span>
-        </button>
-
-        <!-- Pulsante Impostazioni -->
-        <button onclick="openSettings()" aria-label="Impostazioni" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#8E8E93] active:scale-95 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-        </button>
-      </div>
-    </header>
-
-    <!-- Stato non connesso (Onboarding Card) -->
-    <section id="loggedOutCard" class="hidden ios-card p-6 text-center mb-5">
-      <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-[#007AFF] to-[#34C759] flex items-center justify-center text-white text-2xl shadow-sm">
-        🎓
-      </div>
-      <h2 class="text-lg font-bold text-black">Collega il tuo Registro</h2>
-      <p class="text-sm text-[#8E8E93] mt-1 mb-5 leading-relaxed">
-        Accedi con le tue credenziali ClasseViva per scaricare automaticamente i voti e calcolare la tua media reale.
-      </p>
-      <button onclick="openLoginSheet()" class="w-full bg-[#007AFF] text-white font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition shadow-sm">
-        Accedi con ClasseViva
-      </button>
-    </section>
-
-    <!-- Contenuto principale (visibile quando connesso o con dati in cache) -->
-    <main id="mainContent">
-      <!-- 2. Segmented Control Periodo -->
-      <div class="ios-segmented mb-4" id="periodSelector">
-        <button type="button" data-period="1" onclick="setPeriod('1')">1° Periodo</button>
-        <button type="button" data-period="2" onclick="setPeriod('2')">2° Periodo</button>
-        <button type="button" data-period="all" class="active" onclick="setPeriod('all')">Tutto l'anno</button>
-      </div>
-
-      <!-- 3. Main Summary Card -->
-      <section class="ios-card p-5 mb-5">
-        <div class="flex items-center justify-between gap-3">
-          <!-- Sinistra: Cerchio Media delle Medie -->
-          <div class="flex items-center gap-3.5 min-w-0">
-            <div class="relative w-20 h-20 flex-shrink-0">
-              <svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
-                <circle cx="40" cy="40" r="34" fill="none" stroke="#F2F2F7" stroke-width="7"></circle>
-                <circle id="avgRing" cx="40" cy="40" r="34" fill="none" stroke="#D1D1D6" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.63" stroke-dashoffset="213.63" style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;"></circle>
-              </svg>
-              <div class="absolute inset-0 flex items-center justify-center">
-                <span id="mediaDelleMedieVal" class="text-xl font-bold tracking-tight text-black">—</span>
-              </div>
-            </div>
-            <div class="min-w-0">
-              <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Media delle Medie</div>
-              <div class="text-xs text-[#8E8E93] mt-0.5 leading-snug">Media tra le medie delle singole materie</div>
-            </div>
-          </div>
-
-          <!-- Destra: Media Generale con divisore verticale -->
-          <div class="text-right pl-3 border-l border-[#E5E5EA] flex-shrink-0">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Generale</div>
-            <div id="mediaGeneraleVal" class="text-2xl font-bold text-black mt-0.5">—</div>
-            <div class="text-[11px] text-[#8E8E93]">tutti i voti</div>
-          </div>
-        </div>
-
-        <!-- Statistiche rapide (3 box) -->
-        <div class="grid grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-[#F2F2F7] text-center">
-          <div class="bg-[#F2F2F7] rounded-xl py-2.5 px-1">
-            <div id="statTotalGrades" class="text-base font-bold text-black">0</div>
-            <div class="text-[11px] text-[#8E8E93] font-medium">Voti validi</div>
-          </div>
-          <div class="bg-[#E8F8EE] rounded-xl py-2.5 px-1">
-            <div id="statSuff" class="text-base font-bold text-[#248A3D]">0</div>
-            <div class="text-[11px] text-[#248A3D] font-medium">Materie ≥ 6</div>
-          </div>
-          <div class="bg-[#FFEBEA] rounded-xl py-2.5 px-1">
-            <div id="statInsuff" class="text-base font-bold text-[#D70015]">0</div>
-            <div class="text-[11px] text-[#D70015] font-medium">Materie &lt; 6</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Section Header Materie + Simulatore -->
-      <div class="flex items-center justify-between mb-3 px-1">
-        <h2 class="text-lg font-bold text-black">Le tue Materie</h2>
-        <button onclick="openSimulator()" class="inline-flex items-center gap-1.5 bg-white text-[#5856D6] text-xs font-semibold px-3 py-1.5 rounded-full shadow-sm active:scale-95 transition">
-          <span>🎯</span>
-          <span>Simulatore</span>
-        </button>
-      </div>
-
-      <!-- 5. Lista Materie -->
-      <div id="subjectsList" class="space-y-3"></div>
-
-      <!-- Stato nessun voto nel periodo selezionato -->
-      <div id="emptyPeriodState" class="hidden ios-card p-6 text-center">
-        <div class="text-3xl mb-1.5">📭</div>
-        <p class="text-sm font-semibold text-black">Nessun voto in questo periodo</p>
-        <p class="text-xs text-[#8E8E93] mt-1">Seleziona un altro periodo in alto oppure premi Aggiorna.</p>
-      </div>
-    </main>
-
-  </div>
-
-  <!-- ==================== MODALE: LOGIN CLASSEVIVA ==================== -->
-  <div id="loginSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'loginSheet')">
-    <div class="sheet-panel p-5">
-      <div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h3 class="text-lg font-bold text-black">Accedi a ClasseViva</h3>
-          <p class="text-xs text-[#8E8E93]">Usa le stesse credenziali del registro</p>
-        </div>
-        <button onclick="closeSheet('loginSheet')" class="text-sm font-semibold text-[#8E8E93] p-1">Chiudi</button>
-      </div>
-
-      <div id="loginErrorBox" class="hidden mb-4 p-3 rounded-xl bg-[#FFEBEA] text-[#D70015] text-xs font-semibold leading-relaxed"></div>
-
-      <!-- Selezione profilo (se account multipli) -->
-      <div id="choicesContainer" class="hidden mb-4 space-y-2">
-        <div class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93] px-1">Seleziona il profilo</div>
-        <div id="choicesList" class="space-y-2"></div>
-      </div>
-
-      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="space-y-4">
-        <div class="ios-card divide-y divide-[#F2F2F7] overflow-hidden">
-          <div class="p-3.5">
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Codice Utente / Email</label>
-            <input id="cvUid" type="text" autocomplete="username" placeholder="Es. S1234567X" required class="w-full text-base bg-transparent outline-none text-black placeholder-[#C7C7CC]" />
-          </div>
-          <div class="p-3.5">
-            <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Password</label>
-            <input id="cvPass" type="password" autocomplete="current-password" placeholder="La tua password" required class="w-full text-base bg-transparent outline-none text-black placeholder-[#C7C7CC]" />
-          </div>
-        </div>
-
-        <div class="ios-card p-3.5 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-sm font-medium text-black">Ricorda credenziali</div>
-            <div class="text-xs text-[#8E8E93]">Salvate solo su questo dispositivo per aggiornare in un tap</div>
-          </div>
-          <label class="ios-switch">
-            <input type="checkbox" id="cvSaveCreds" checked />
-            <span class="ios-slider"></span>
-          </label>
-        </div>
-
-        <button id="loginSubmitBtn" type="submit" class="w-full bg-[#007AFF] text-white font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition shadow-sm flex items-center justify-center gap-2">
-          <span>Accedi e Scarica Voti</span>
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ==================== MODALE: DETTAGLIO VOTO ==================== -->
-  <div id="gradeDetailSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'gradeDetailSheet')">
-    <div class="sheet-panel p-5">
-      <div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
-      <div class="flex items-start justify-between gap-3 mb-4">
-        <div class="min-w-0">
-          <h3 id="detailSubject" class="text-lg font-bold text-black leading-snug"></h3>
-          <p id="detailMeta" class="text-xs text-[#8E8E93] mt-0.5"></p>
-        </div>
-        <div id="detailBadge" class="px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0"></div>
-      </div>
-
-      <div id="detailBlueNotice" class="hidden mb-3 px-3.5 py-2.5 rounded-xl bg-[#E5F1FF] text-[#007AFF] text-xs font-semibold">
-        Voto blu: non fa media nel calcolo scolastico.
-      </div>
-
-      <div class="ios-card p-4 mb-4">
-        <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Note del docente</div>
-        <p id="detailNotes" class="text-sm text-[#1C1C1E] leading-relaxed"></p>
-      </div>
-
-      <button onclick="closeSheet('gradeDetailSheet')" class="w-full bg-white text-black font-semibold py-3 rounded-2xl active:scale-[0.98] transition shadow-sm">
-        Chiudi
-      </button>
-    </div>
-  </div>
-
-  <!-- ==================== MODALE: SIMULATORE ==================== -->
-  <div id="simulatorSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'simulatorSheet')">
-    <div class="sheet-panel p-5">
-      <div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-black">🎯 Simulatore</h3>
-        <button onclick="closeSheet('simulatorSheet')" class="text-sm font-semibold text-[#8E8E93] p-1">Chiudi</button>
-      </div>
-
-      <!-- Selettore Materia -->
-      <div class="ios-card p-3.5 mb-3">
-        <div class="flex items-center justify-between mb-1.5">
-          <label class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Materia</label>
-          <span id="simCurrentAvgBadge" class="text-xs font-bold text-[#007AFF]"></span>
-        </div>
-        <select id="simSubjectSelect" onchange="onSimSubjectChange()" class="w-full text-sm font-semibold bg-[#F2F2F7] rounded-xl p-3 outline-none text-black"></select>
-      </div>
-
-      <!-- Segmented Mode: Obiettivo vs Voti Ipotetici -->
-      <div class="ios-segmented ios-segmented-2 mb-4" id="simModeSelector">
-        <button type="button" data-mode="target" class="active" onclick="setSimMode('target')">Obiettivo Media</button>
-        <button type="button" data-mode="hypo" onclick="setSimMode('hypo')">Simula Voti</button>
-      </div>
-
-      <!-- MODALITÀ A: Obiettivo Media -->
-      <div id="simTargetPane" class="space-y-3">
-        <div class="ios-card p-4">
-          <div class="flex items-center justify-between mb-2">
-            <span class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">Media obiettivo</span>
-            <span id="simTargetValDisplay" class="text-lg font-bold text-[#007AFF]">8,00</span>
-          </div>
-          <div class="grid grid-cols-4 gap-2 mb-3">
-            <button type="button" onclick="setSimTarget(6)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">6</button>
-            <button type="button" onclick="setSimTarget(7)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">7</button>
-            <button type="button" onclick="setSimTarget(8)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">8</button>
-            <button type="button" onclick="setSimTarget(9)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">9</button>
-          </div>
-          <input id="simTargetRange" type="range" min="5" max="10" step="0.25" value="8" oninput="setSimTarget(this.value)" class="w-full accent-[#007AFF]" />
-
-          <div class="mt-4 pt-3 border-t border-[#F2F2F7] flex items-center justify-between">
-            <span class="text-xs font-semibold text-[#3A3A3C]">Numero prossime verifiche</span>
-            <div class="flex gap-1.5" id="simTestsCountGroup">
-              <button type="button" data-tests="1" onclick="setSimTestsCount(1)" class="w-9 h-8 rounded-lg text-xs font-bold bg-[#007AFF] text-white">1</button>
-              <button type="button" data-tests="2" onclick="setSimTestsCount(2)" class="w-9 h-8 rounded-lg text-xs font-bold bg-[#F2F2F7] text-[#3A3A3C]">2</button>
-              <button type="button" data-tests="3" onclick="setSimTestsCount(3)" class="w-9 h-8 rounded-lg text-xs font-bold bg-[#F2F2F7] text-[#3A3A3C]">3</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="simTargetResult" class="ios-card p-5 text-center"></div>
-      </div>
-
-      <!-- MODALITÀ B: Aggiungi Voti Ipotetici -->
-      <div id="simHypoPane" class="hidden space-y-3">
-        <div class="ios-card p-4">
-          <div class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93] mb-2">Aggiungi voto ipotetico</div>
-          <div class="flex gap-2">
-            <input id="hypoInput" type="number" min="1" max="10" step="0.25" placeholder="Es. 8 o 7.5" class="flex-1 bg-[#F2F2F7] rounded-xl px-3.5 py-2.5 text-base font-semibold outline-none text-black" />
-            <button type="button" onclick="addHypoGrade()" class="bg-[#007AFF] text-white text-sm font-semibold px-4 rounded-xl active:scale-95 transition">Aggiungi</button>
-          </div>
-
-          <div class="flex flex-wrap gap-1.5 mt-3">
-            <button type="button" onclick="quickAddHypo(5)" class="px-2.5 py-1 rounded-lg bg-[#FFEBEA] text-[#D70015] text-xs font-bold">5</button>
-            <button type="button" onclick="quickAddHypo(6)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">6</button>
-            <button type="button" onclick="quickAddHypo(7)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">7</button>
-            <button type="button" onclick="quickAddHypo(7.5)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">7½</button>
-            <button type="button" onclick="quickAddHypo(8)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">8</button>
-            <button type="button" onclick="quickAddHypo(9)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">9</button>
-            <button type="button" onclick="quickAddHypo(10)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">10</button>
-          </div>
-
-          <div id="hypoList" class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-[#F2F2F7]"></div>
-        </div>
-
-        <div id="simHypoResult" class="ios-card p-4"></div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODALE: IMPOSTAZIONI ==================== -->
-  <div id="settingsSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'settingsSheet')">
-    <div class="sheet-panel p-5">
-      <div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
-      <div class="flex items-center justify-between mb-4">
-        <h3 class="text-lg font-bold text-black">Impostazioni</h3>
-        <button onclick="closeSheet('settingsSheet')" class="text-sm font-semibold text-[#8E8E93] p-1">Chiudi</button>
-      </div>
-
-      <div class="space-y-4">
-        <!-- Account connesso -->
-        <div class="ios-card p-4 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Account ClasseViva</div>
-            <div id="settingsAccountName" class="text-sm font-bold text-black truncate mt-0.5">Non connesso</div>
-            <div id="settingsAccountId" class="text-xs text-[#8E8E93] truncate"></div>
-          </div>
-          <span id="settingsAccountBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2F2F7] text-[#8E8E93] flex-shrink-0">Offline</span>
-        </div>
-
-        <!-- Sezione Installa come App (iOS & Android) -->
-        <div class="ios-card p-4 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <div class="text-sm font-bold text-black">📲 Installa come App</div>
-            <span id="pwaInstalledBadge" class="hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E8F8EE] text-[#248A3D]">
-              App già installata ✓
-            </span>
-          </div>
-
-          <!-- Selettore iPhone / Android -->
-          <div class="ios-segmented ios-segmented-2" id="installGuideTabs">
-            <button type="button" data-os="ios" class="active" onclick="setInstallGuideTab('ios')">iPhone (iOS)</button>
-            <button type="button" data-os="android" onclick="setInstallGuideTab('android')">Android</button>
-          </div>
-
-          <!-- Guida iOS (Safari) -->
-          <ol id="installGuideIos" class="space-y-2 text-xs text-[#3A3A3C] leading-relaxed">
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-[#007AFF] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
-              <span>Apri questo sito in <strong>Safari</strong>.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-[#007AFF] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
-              <span>Tocca il pulsante <strong>Condividi</strong> in basso (il quadrato con la freccia verso l'alto).</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-[#007AFF] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
-              <span>Scorri e tocca <strong>Aggiungi alla schermata Home</strong>, poi conferma con <strong>Aggiungi</strong>.</span>
-            </li>
-          </ol>
-
-          <!-- Guida Android (Chrome) -->
-          <ol id="installGuideAndroid" class="hidden space-y-2 text-xs text-[#3A3A3C] leading-relaxed">
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-[#34C759] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
-              <span>Apri questo sito in <strong>Chrome</strong>.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-[#34C759] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
-              <span>Tocca i <strong>tre puntini (⋮)</strong> in alto a destra.</span>
-            </li>
-            <li class="flex items-start gap-2.5">
-              <span class="w-5 h-5 rounded-full bg-[#34C759] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
-              <span>Seleziona <strong>Aggiungi a schermata Home</strong> o <strong>Installa app</strong> e conferma.</span>
-            </li>
-          </ol>
-        </div>
-
-        <!-- Toggle mostra/nascondi voti blu -->
-        <div class="ios-card p-4 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-sm font-semibold text-black">Mostra voti blu</div>
-            <div class="text-xs text-[#8E8E93]">Visualizza i voti che non fanno media nelle materie</div>
-          </div>
-          <label class="ios-switch">
-            <input type="checkbox" id="toggleShowBlue" onchange="handleToggleBlueGrades()" />
-            <span class="ios-slider"></span>
-          </label>
-        </div>
-
-        <!-- Configurazione Proxy Cloudflare -->
-        <div class="ios-card p-4 space-y-2">
-          <label class="block text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">URL Proxy Cloudflare</label>
-          <input id="proxyUrlInput" type="url" class="w-full text-sm bg-[#F2F2F7] rounded-xl p-3 outline-none text-black font-mono" />
-          <div class="flex justify-end gap-2 pt-1">
-            <button onclick="resetProxyUrl()" class="text-xs font-semibold text-[#8E8E93] px-3 py-1.5 rounded-lg">Predefinito</button>
-            <button onclick="saveProxyUrl()" class="text-xs font-semibold bg-[#007AFF] text-white px-3.5 py-1.5 rounded-lg active:scale-95 transition">Salva URL</button>
-          </div>
-        </div>
-
-        <!-- Gestione Account -->
-        <div class="ios-card overflow-hidden divide-y divide-[#F2F2F7]">
-          <button onclick="openLoginFromSettings()" class="w-full text-left p-4 text-sm font-semibold text-[#007AFF] active:bg-[#F2F2F7] transition">
-            Cambia account ClasseViva
-          </button>
-          <button onclick="logoutAccount()" class="w-full text-left p-4 text-sm font-semibold text-[#FF3B30] active:bg-[#F2F2F7] transition">
-            Esci e resetta dati locali
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    // ==================== CONFIGURAZIONE & STATO ====================
-    const DEFAULT_PROXY_URL = 'https://media-proxy.lucamagni-it.workers.dev';
-    const STORAGE_KEY = 'mediaviva_pwa_v3';
-
-    let state = {
-      proxyUrl: DEFAULT_PROXY_URL,
-      period: 'all', // '1', '2', 'all'
-      showBlueGrades: true,
-      grades: [], // array piatto dei voti scaricati da ClasseViva
-      auth: {
-        token: null,
-        ident: null,
-        studentId: null,
-        firstName: '',
-        lastName: '',
-        lastSync: null
-      },
-      savedCreds: {
-        uid: '',
-        pass: ''
-      }
-    };
-
-    // Stato Simulatore
-    let simState = {
-      mode: 'target', // 'target' | 'hypo'
-      subjectKey: '',
-      targetAvg: 8,
-      testsCount: 1,
-      hypoGrades: []
-    };
-
-    let isSyncing = false;
-
-    // ==================== PERSISTENZA LOCALSTORAGE ====================
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          proxyUrl: state.proxyUrl,
-          showBlueGrades: state.showBlueGrades,
-          grades: state.grades,
-          auth: state.auth,
-          savedCreds: state.savedCreds
-        }));
-      } catch (e) {
-        console.error('Errore salvataggio localStorage:', e);
-      }
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed.proxyUrl) state.proxyUrl = parsed.proxyUrl.replace(/\/+$/, '');
-          if (typeof parsed.showBlueGrades === 'boolean') state.showBlueGrades = parsed.showBlueGrades;
-          if (Array.isArray(parsed.grades)) state.grades = parsed.grades;
-          if (parsed.auth) state.auth = { ...state.auth, ...parsed.auth };
-          if (parsed.savedCreds) state.savedCreds = { ...state.savedCreds, ...parsed.savedCreds };
-        }
-      } catch (e) {
-        console.error('Errore lettura localStorage:', e);
-      }
-    }
-
-    // ==================== API CLASSEVIVA VIA PROXY ====================
-    function getCleanProxyUrl() {
-      return (state.proxyUrl || DEFAULT_PROXY_URL).trim().replace(/\/+$/, '');
-    }
-
-    async function performLogin(uid, pass, ident = null) {
-      const proxy = getCleanProxyUrl();
-      const res = await fetch(`${proxy}/auth/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ident, pass, uid })
-      });
-
-      let data;
-      try {
-        data = await res.json();
-      } catch {
-        throw new Error('Risposta non valida dal proxy Cloudflare. Verifica l\'URL nelle Impostazioni.');
-      }
-
-      if (!res.ok) {
-        if (res.status === 422 || res.status === 401) {
-          throw new Error('Codice utente o password ClasseViva errati.');
-        }
-        throw new Error(data.error || `Errore di accesso (codice ${res.status}).`);
-      }
-
-      return data;
-    }
-
-    async function fetchGradesFromApi(studentId, token) {
-      const proxy = getCleanProxyUrl();
-      const res = await fetch(`${proxy}/students/${studentId}/grades`, {
-        method: 'GET',
-        headers: { 'Z-Auth-Token': token }
-      });
-
-      if (res.status === 401 || res.status === 403) {
-        const err = new Error('SESSION_EXPIRED');
-        err.code = 'SESSION_EXPIRED';
-        throw err;
-      }
-
-      if (!res.ok) {
-        throw new Error(`Impossibile scaricare i voti (errore ${res.status}).`);
-      }
-
-      const data = await res.json();
-      const rawGrades = Array.isArray(data.grades) ? data.grades : [];
-
-      // Filtra i voti annullati e normalizza i campi
-      return rawGrades
-        .filter(g => g.canceled !== true)
-        .map((g, idx) => {
-          const isBlue = g.color === 'blue' || g.decimalValue === null || g.decimalValue === undefined;
-          const periodPos = Number(g.periodPos) || 1;
-          return {
-            id: g.evtId ? String(g.evtId) : `g_${idx}_${Date.now()}`,
-            subjectDesc: toTitleCase(g.subjectDesc || 'Altra Materia'),
-            periodPos,
-            displayValue: g.displayValue || (g.decimalValue != null ? String(g.decimalValue) : '—'),
-            decimalValue: isBlue ? null : Number(g.decimalValue),
-            color: g.color || (isBlue ? 'blue' : (Number(g.decimalValue) >= 6 ? 'green' : 'red')),
-            isBlue,
-            evtDate: g.evtDate || '',
-            notesForFamily: (g.notesForFamily || g.componentDesc || '').trim()
-          };
-        });
-    }
-
-    async function handleLoginSubmit(e, chosenIdent = null) {
-      if (e) e.preventDefault();
-      const uidVal = document.getElementById('cvUid').value.trim();
-      const passVal = document.getElementById('cvPass').value;
-      const saveCreds = document.getElementById('cvSaveCreds').checked;
-
-      if (!uidVal || !passVal) return;
-
-      hideLoginError();
-      setLoginLoading(true);
-
-      try {
-        const loginData = await performLogin(uidVal, passVal, chosenIdent);
-
-        // Gestione eventuali profili multipli
-        if (Array.isArray(loginData.choices) && loginData.choices.length > 0 && !loginData.token) {
-          renderChoices(loginData.choices);
-          setLoginLoading(false);
-          return;
-        }
-
-        if (!loginData.token || !loginData.ident) {
-          throw new Error('Risposta di login incompleta da ClasseViva.');
-        }
-
-        const studentId = String(loginData.ident).replace(/\D/g, '');
-        const grades = await fetchGradesFromApi(studentId, loginData.token);
-
-        state.auth = {
-          token: loginData.token,
-          ident: loginData.ident,
-          studentId,
-          firstName: loginData.firstName || '',
-          lastName: loginData.lastName || '',
-          lastSync: new Date().toISOString()
-        };
-
-        state.savedCreds = saveCreds ? { uid: uidVal, pass: passVal } : { uid: '', pass: '' };
-        state.grades = grades;
-        saveState();
-
-        document.getElementById('choicesContainer').classList.add('hidden');
-        closeSheet('loginSheet');
-        renderAll();
-        showToast(`Sincronizzati ${grades.length} voti!`);
-      } catch (err) {
-        showLoginError(err.message || 'Errore di connessione. Riprova tra poco.');
-      } finally {
-        setLoginLoading(false);
-      }
-    }
-
-    function renderChoices(choices) {
-      const container = document.getElementById('choicesContainer');
-      const list = document.getElementById('choicesList');
-      list.innerHTML = choices.map(c => `
-        <button type="button" onclick="handleLoginSubmit(null, '${escapeHtml(c.ident)}')" class="w-full ios-card p-3.5 text-left flex items-center justify-between active:scale-[0.99] transition">
-          <div>
-            <div class="text-sm font-bold text-black">${escapeHtml(c.name || c.ident)}</div>
-            <div class="text-xs text-[#8E8E93]">${escapeHtml(c.school || c.ident)}</div>
-          </div>
-          <span class="text-[#007AFF] text-xs font-bold">Scegli →</span>
-        </button>
-      `).join('');
-      container.classList.remove('hidden');
-    }
-
-    async function handleHeaderSyncClick() {
-      if (!state.auth.token || !state.auth.studentId) {
-        openLoginSheet();
-        return;
-      }
-      if (isSyncing) return;
-
-      setSyncingVisual(true);
-      try {
-        const grades = await fetchGradesFromApi(state.auth.studentId, state.auth.token);
-        state.grades = grades;
-        state.auth.lastSync = new Date().toISOString();
-        saveState();
-        renderAll();
-        showToast(`Aggiornato: ${grades.length} voti`);
-      } catch (err) {
-        // Rinnovo automatico token se scaduto e credenziali salvate
-        if (err.code === 'SESSION_EXPIRED' && state.savedCreds.uid && state.savedCreds.pass) {
-          try {
-            const loginData = await performLogin(state.savedCreds.uid, state.savedCreds.pass, state.auth.ident);
-            if (loginData.token) {
-              state.auth.token = loginData.token;
-              const grades = await fetchGradesFromApi(state.auth.studentId, state.auth.token);
-              state.grades = grades;
-              state.auth.lastSync = new Date().toISOString();
-              saveState();
-              renderAll();
-              showToast(`Aggiornato: ${grades.length} voti`);
-              return;
-            }
-          } catch {
-            // Fallback al login manuale
-          }
-        }
-        showToast('Sessione scaduta: effettua di nuovo l\'accesso');
-        openLoginSheet();
-      } finally {
-        setSyncingVisual(false);
-      }
-    }
-
-    // ==================== LOGICA DATI & CALCOLI ====================
-    function getFilteredGrades() {
-      return state.grades.filter(g => {
-        if (state.period === '1') return g.periodPos === 1;
-        if (state.period === '2') return g.periodPos >= 2;
-        return true;
-      });
-    }
-
-    function getGroupedSubjects() {
-      const filtered = getFilteredGrades();
-      const map = new Map();
-
-      filtered.forEach(g => {
-        const key = g.subjectDesc.toLowerCase();
-        if (!map.has(key)) {
-          map.set(key, { key, name: g.subjectDesc, grades: [] });
-        }
-        map.get(key).grades.push(g);
-      });
-
-      const list = Array.from(map.values()).map(sub => {
-        // Ordina i voti dal più recente al meno recente o per data
-        const valid = sub.grades.filter(g => !g.isBlue && g.decimalValue !== null);
-        const avg = valid.length > 0
-          ? valid.reduce((acc, g) => acc + g.decimalValue, 0) / valid.length
-          : null;
-        return { ...sub, validGrades: valid, avg };
-      });
-
-      return list.sort((a, b) => a.name.localeCompare(b.name, 'it'));
-    }
-
-    function getColorScheme(avg) {
-      if (avg === null || isNaN(avg)) {
-        return { text: 'text-[#8E8E93]', stroke: '#D1D1D6' };
-      }
-      if (avg >= 6) {
-        return { text: 'text-[#248A3D]', stroke: '#34C759' };
-      }
-      if (avg >= 5.5) {
-        return { text: 'text-[#C96B00]', stroke: '#FF9500' };
-      }
-      return { text: 'text-[#D70015]', stroke: '#FF3B30' };
-    }
-
-    function formatAvg(n) {
-      if (n === null || isNaN(n)) return '—';
-      return n.toFixed(2).replace('.', ',');
-    }
-
-    function toTitleCase(str) {
-      return str
-        .toLowerCase()
-        .replace(/(?:^|\s|['"(\/-])\S/g, m => m.toUpperCase())
-        .replace(/\b(Di|E|Ed|In|Con|Su|Per|Tra|Fra|Del|Della|Delle|Dei|Degli|A|Al|Alla|Il|Lo|La|I|Gli|Le)\b/g, m => m.toLowerCase())
-        .replace(/^./, c => c.toUpperCase());
-    }
-
-    function formatIsoDate(iso) {
-      if (!iso) return 'Data non disponibile';
-      const parts = String(iso).split('-');
-      if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
-      return iso;
-    }
-
-    // ==================== RENDER INTERFACCIA ====================
-    function renderAll() {
-      const isLoggedIn = Boolean(state.auth.token || state.grades.length > 0);
-      document.getElementById('loggedOutCard').classList.toggle('hidden', isLoggedIn);
-      document.getElementById('mainContent').classList.toggle('hidden', !isLoggedIn);
-
-      renderHeader();
-      if (isLoggedIn) {
-        const subjects = getGroupedSubjects();
-        renderSummary(subjects);
-        renderSubjectsList(subjects);
-      }
-    }
-
-    function renderHeader() {
-      const subtitle = document.getElementById('syncStatusSubtitle');
-      const label = document.getElementById('headerSyncLabel');
-
-      if (state.auth.token && state.auth.lastSync) {
-        const d = new Date(state.auth.lastSync);
-        const dd = String(d.getDate()).padStart(2, '0');
-        const mm = String(d.getMonth() + 1).padStart(2, '0');
-        const hh = String(d.getHours()).padStart(2, '0');
-        const min = String(d.getMinutes()).padStart(2, '0');
-        const fullName = [state.auth.firstName, state.auth.lastName].filter(Boolean).join(' ');
-        subtitle.textContent = fullName
-          ? `${toTitleCase(fullName)} • Agg. ${dd}/${mm} ${hh}:${min}`
-          : `Agg. ${dd}/${mm} ${hh}:${min}`;
-        label.textContent = 'Aggiorna';
-      } else {
-        subtitle.textContent = 'Non connesso';
-        label.textContent = 'Accedi';
-      }
-    }
-
-    function renderSummary(subjects) {
-      const subjectAvgs = subjects.filter(s => s.avg !== null).map(s => s.avg);
-      const allValidGrades = subjects.flatMap(s => s.validGrades);
-
-      const mediaDelleMedie = subjectAvgs.length > 0
-        ? subjectAvgs.reduce((a, b) => a + b, 0) / subjectAvgs.length
-        : null;
-
-      const mediaGenerale = allValidGrades.length > 0
-        ? allValidGrades.reduce((a, b) => a + b.decimalValue, 0) / allValidGrades.length
-        : null;
-
-      const suffCount = subjectAvgs.filter(a => a >= 6).length;
-      const insuffCount = subjectAvgs.filter(a => a < 6).length;
-
-      document.getElementById('mediaDelleMedieVal').textContent = formatAvg(mediaDelleMedie);
-      document.getElementById('mediaGeneraleVal').textContent = formatAvg(mediaGenerale);
-
-      const ring = document.getElementById('avgRing');
-      const scheme = getColorScheme(mediaDelleMedie);
-      const circumference = 2 * Math.PI * 34; // 213.63
-      const pct = mediaDelleMedie !== null ? Math.min(Math.max(mediaDelleMedie / 10, 0), 1) : 0;
-      ring.style.strokeDashoffset = circumference - (pct * circumference);
-      ring.style.stroke = scheme.stroke;
-
-      document.getElementById('statTotalGrades').textContent = allValidGrades.length;
-      document.getElementById('statSuff').textContent = suffCount;
-      document.getElementById('statInsuff').textContent = insuffCount;
-    }
-
-    function renderSubjectsList(subjects) {
-      const container = document.getElementById('subjectsList');
-      const emptyEl = document.getElementById('emptyPeriodState');
-
-      // Filtra le materie visibili (se showBlueGrades è false, nasconde materie che hanno solo voti blu)
-      const visibleSubjects = subjects.filter(sub => {
-        const displayGrades = state.showBlueGrades ? sub.grades : sub.validGrades;
-        return displayGrades.length > 0;
-      });
-
-      if (visibleSubjects.length === 0) {
-        container.innerHTML = '';
-        emptyEl.classList.remove('hidden');
-        return;
-      }
-
-      emptyEl.classList.add('hidden');
-      const smallR = 21;
-      const smallCirc = 2 * Math.PI * smallR; // ~131.95
-
-      container.innerHTML = visibleSubjects.map(sub => {
-        const displayGrades = state.showBlueGrades ? sub.grades : sub.validGrades;
-        const scheme = getColorScheme(sub.avg);
-        const pct = sub.avg !== null ? Math.min(Math.max(sub.avg / 10, 0), 1) : 0;
-        const dashOffset = smallCirc - (pct * smallCirc);
-
-        const pillsHtml = displayGrades.map(g => {
-          let pillStyle = 'bg-[#E8F8EE] text-[#248A3D]';
-          if (g.isBlue) {
-            pillStyle = 'bg-[#E5F1FF] text-[#007AFF]';
-          } else if (g.decimalValue < 6) {
-            pillStyle = 'bg-[#FFEBEA] text-[#D70015]';
-          }
-          return `
-            <button type="button" onclick="openGradeDetail('${escapeHtml(g.id)}')" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${pillStyle} active:scale-95 transition">
-              ${escapeHtml(g.displayValue)}
-            </button>
-          `;
-        }).join('');
-
-        return `
-          <article class="ios-card p-4 flex items-center justify-between gap-3">
-            <!-- Lato sinistro: Nome materia + pillole voti -->
-            <div class="min-w-0 flex-1">
-              <h3 class="text-[15px] font-bold text-black leading-snug break-words">${escapeHtml(sub.name)}</h3>
-              <div class="flex flex-wrap gap-1.5 mt-2">
-                ${pillsHtml}
-              </div>
-            </div>
-
-            <!-- Lato destro: Cerchio media materia (~52px) -->
-            <div class="relative w-[52px] h-[52px] flex-shrink-0 flex items-center justify-center">
-              <svg class="w-[52px] h-[52px] -rotate-90" viewBox="0 0 52 52">
-                <circle cx="26" cy="26" r="${smallR}" fill="none" stroke="#F2F2F7" stroke-width="4.5"></circle>
-                <circle cx="26" cy="26" r="${smallR}" fill="none" stroke="${scheme.stroke}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${smallCirc.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"></circle>
-              </svg>
-              <span class="absolute text-[12px] font-bold tracking-tight ${sub.avg !== null ? 'text-black' : 'text-[#8E8E93]'}">
-                ${formatAvg(sub.avg)}
-              </span>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    // ==================== DETTAGLIO VOTO ====================
-    function openGradeDetail(gradeId) {
-      const g = state.grades.find(item => item.id === gradeId);
-      if (!g) return;
-
-      document.getElementById('detailSubject').textContent = g.subjectDesc;
-      const periodLabel = g.periodPos >= 2 ? '2° Periodo' : '1° Periodo';
-      document.getElementById('detailMeta').textContent = `${formatIsoDate(g.evtDate)} • ${periodLabel}`;
-
-      const badge = document.getElementById('detailBadge');
-      badge.textContent = g.displayValue;
-      if (g.isBlue) {
-        badge.className = 'px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0 bg-[#E5F1FF] text-[#007AFF]';
-      } else if (g.decimalValue >= 6) {
-        badge.className = 'px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0 bg-[#E8F8EE] text-[#248A3D]';
-      } else {
-        badge.className = 'px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0 bg-[#FFEBEA] text-[#D70015]';
-      }
-
-      document.getElementById('detailBlueNotice').classList.toggle('hidden', !g.isBlue);
-      document.getElementById('detailNotes').textContent = g.notesForFamily || 'Nessuna nota inserita dal docente.';
-
-      openSheet('gradeDetailSheet');
-    }
-
-    // ==================== SIMULATORE ====================
-    function openSimulator() {
-      const subjects = getGroupedSubjects();
-      if (subjects.length === 0) {
-        showToast('Nessuna materia disponibile nel periodo selezionato');
-        return;
-      }
-
-      const select = document.getElementById('simSubjectSelect');
-      select.innerHTML = subjects.map(s => `<option value="${escapeHtml(s.key)}">${escapeHtml(s.name)}</option>`).join('');
-
-      simState.subjectKey = subjects[0].key;
-      simState.hypoGrades = [];
-      setSimMode('target');
-      setSimTestsCount(1);
-      setSimTarget(8);
-      onSimSubjectChange();
-      openSheet('simulatorSheet');
-    }
-
-    function onSimSubjectChange() {
-      simState.subjectKey = document.getElementById('simSubjectSelect').value;
-      simState.hypoGrades = [];
-      updateSimulatorUI();
-    }
-
-    function setSimMode(mode) {
-      simState.mode = mode;
-      document.querySelectorAll('#simModeSelector button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.mode === mode);
-      });
-      document.getElementById('simTargetPane').classList.toggle('hidden', mode !== 'target');
-      document.getElementById('simHypoPane').classList.toggle('hidden', mode !== 'hypo');
-      updateSimulatorUI();
-    }
-
-    function setSimTarget(val) {
-      simState.targetAvg = parseFloat(val);
-      document.getElementById('simTargetRange').value = simState.targetAvg;
-      document.getElementById('simTargetValDisplay').textContent = formatAvg(simState.targetAvg);
-      updateSimulatorUI();
-    }
-
-    function setSimTestsCount(n) {
-      simState.testsCount = n;
-      document.querySelectorAll('#simTestsCountGroup button').forEach(btn => {
-        const active = Number(btn.dataset.tests) === n;
-        btn.className = `w-9 h-8 rounded-lg text-xs font-bold ${active ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] text-[#3A3A3C]'}`;
-      });
-      updateSimulatorUI();
-    }
-
-    function addHypoGrade() {
-      const input = document.getElementById('hypoInput');
-      const val = parseFloat(String(input.value).replace(',', '.'));
-      if (isNaN(val) || val < 1 || val > 10) {
-        showToast('Inserisci un voto tra 1 e 10');
-        return;
-      }
-      simState.hypoGrades.push(val);
-      input.value = '';
-      updateSimulatorUI();
-    }
-
-    function quickAddHypo(val) {
-      simState.hypoGrades.push(val);
-      updateSimulatorUI();
-    }
-
-    function removeHypoGrade(index) {
-      simState.hypoGrades.splice(index, 1);
-      updateSimulatorUI();
-    }
-
-    function updateSimulatorUI() {
-      const subjects = getGroupedSubjects();
-      const sub = subjects.find(s => s.key === simState.subjectKey);
-      if (!sub) return;
-
-      const currentBadge = document.getElementById('simCurrentAvgBadge');
-      currentBadge.textContent = sub.avg !== null ? `Media attuale: ${formatAvg(sub.avg)}` : 'Nessun voto valido';
-
-      // --- MODALITÀ A: Obiettivo Media ---
-      const targetBox = document.getElementById('simTargetResult');
-      const n = sub.validGrades.length;
-      const sum = sub.validGrades.reduce((a, g) => a + g.decimalValue, 0);
-      const k = simState.testsCount;
-      const goal = simState.targetAvg;
-
-      // (sum + k * x) / (n + k) = goal => x = (goal * (n + k) - sum) / k
-      const needed = (goal * (n + k) - sum) / k;
-      const testsLabel = k === 1 ? 'nella prossima verifica' : `di media nelle prossime ${k} verifiche`;
-
-      if (sub.avg !== null && sub.avg >= goal) {
-        targetBox.innerHTML = `
-          <div class="text-xs font-semibold uppercase text-[#248A3D] mb-1">Obiettivo già raggiunto</div>
-          <div class="text-3xl font-bold text-[#248A3D]">${formatAvg(sub.avg)}</div>
-          <p class="text-xs text-[#8E8E93] mt-2">Puoi prendere anche <strong>${formatAvg(Math.max(needed, 1))}</strong> ${testsLabel} per restare a ${formatAvg(goal)}.</p>
-        `;
-      } else if (needed > 10) {
-        targetBox.innerHTML = `
-          <div class="text-xs font-semibold uppercase text-[#D70015] mb-1">Non raggiungibile con ${k} ${k === 1 ? 'voto' : 'voti'}</div>
-          <div class="text-2xl font-bold text-[#D70015]">Servirebbe ${formatAvg(needed)}</div>
-          <p class="text-xs text-[#8E8E93] mt-2">Prova ad aumentare il numero di verifiche o abbassare leggermente l'obiettivo.</p>
-        `;
-      } else {
-        targetBox.innerHTML = `
-          <div class="text-xs font-semibold uppercase text-[#8E8E93] mb-1">Ti serve prendere</div>
-          <div class="text-4xl font-bold text-[#007AFF]">${formatAvg(Math.max(needed, 1))}</div>
-          <p class="text-xs text-[#8E8E93] mt-2">${testsLabel} per arrivare a <strong>${formatAvg(goal)}</strong> in ${escapeHtml(sub.name)}.</p>
-        `;
-      }
-
-      // --- MODALITÀ B: Voti Ipotetici ---
-      const hypoList = document.getElementById('hypoList');
-      if (simState.hypoGrades.length === 0) {
-        hypoList.innerHTML = `<span class="text-xs text-[#AEAEB2] italic">Nessun voto ipotetico aggiunto</span>`;
-      } else {
-        hypoList.innerHTML = simState.hypoGrades.map((v, idx) => `
-          <button type="button" onclick="removeHypoGrade(${idx})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${v >= 6 ? 'bg-[#E8F8EE] text-[#248A3D]' : 'bg-[#FFEBEA] text-[#D70015]'}">
-            <span>${formatAvg(v)}</span>
-            <span class="opacity-60">×</span>
-          </button>
-        `).join('');
-      }
-
-      const hypoSum = simState.hypoGrades.reduce((a, b) => a + b, 0);
-      const newCount = n + simState.hypoGrades.length;
-      const newSubAvg = newCount > 0 ? (sum + hypoSum) / newCount : null;
-
-      // Calcola nuova Media delle Medie
-      const currentAvgs = subjects.filter(s => s.avg !== null).map(s => s.avg);
-      const oldOverall = currentAvgs.length > 0 ? currentAvgs.reduce((a, b) => a + b, 0) / currentAvgs.length : null;
-
-      const simulatedAvgs = subjects.map(s => (s.key === sub.key ? newSubAvg : s.avg)).filter(a => a !== null);
-      const newOverall = simulatedAvgs.length > 0 ? simulatedAvgs.reduce((a, b) => a + b, 0) / simulatedAvgs.length : null;
-
-      const subDiff = (newSubAvg !== null && sub.avg !== null) ? newSubAvg - sub.avg : 0;
-      const overallDiff = (newOverall !== null && oldOverall !== null) ? newOverall - oldOverall : 0;
-
-      document.getElementById('simHypoResult').innerHTML = `
-        <div class="grid grid-cols-2 gap-3 text-center">
-          <div class="bg-[#F2F2F7] rounded-xl p-3">
-            <div class="text-[11px] font-semibold uppercase text-[#8E8E93]">Nuova media materia</div>
-            <div class="text-2xl font-bold text-black mt-0.5">${formatAvg(newSubAvg)}</div>
-            <div class="text-xs font-semibold mt-0.5 ${subDiff >= 0 ? 'text-[#248A3D]' : 'text-[#D70015]'}">
-              ${subDiff === 0 ? 'Invariata' : `${subDiff > 0 ? '+' : ''}${formatAvg(subDiff)}`}
-            </div>
-          </div>
-          <div class="bg-[#F2F2F7] rounded-xl p-3">
-            <div class="text-[11px] font-semibold uppercase text-[#8E8E93]">Media delle medie</div>
-            <div class="text-2xl font-bold text-black mt-0.5">${formatAvg(newOverall)}</div>
-            <div class="text-xs font-semibold mt-0.5 ${overallDiff >= 0 ? 'text-[#248A3D]' : 'text-[#D70015]'}">
-              ${overallDiff === 0 ? 'Invariata' : `${overallDiff > 0 ? '+' : ''}${formatAvg(overallDiff)}`}
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    // ==================== IMPOSTAZIONI & AZIONI UI ====================
-    function setPeriod(p) {
-      state.period = p;
-      document.querySelectorAll('#periodSelector button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.period === p);
-      });
-      renderAll();
-    }
-
-    function openLoginSheet() {
-      hideLoginError();
-      document.getElementById('choicesContainer').classList.add('hidden');
-      document.getElementById('cvUid').value = state.savedCreds.uid || '';
-      document.getElementById('cvPass').value = state.savedCreds.pass || '';
-      openSheet('loginSheet');
-    }
-
-    function openSettings() {
-      document.getElementById('proxyUrlInput').value = getCleanProxyUrl();
-      document.getElementById('toggleShowBlue').checked = state.showBlueGrades;
-
-      // Aggiorna info account connesso
-      const accName = document.getElementById('settingsAccountName');
-      const accId = document.getElementById('settingsAccountId');
-      const accBadge = document.getElementById('settingsAccountBadge');
-      if (state.auth.token) {
-        const fullName = [state.auth.firstName, state.auth.lastName].filter(Boolean).join(' ');
-        accName.textContent = fullName ? toTitleCase(fullName) : 'Studente connesso';
-        accId.textContent = state.auth.ident ? `ID: ${state.auth.ident}` : '';
-        accBadge.textContent = 'Connesso';
-        accBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-[#E8F8EE] text-[#248A3D] flex-shrink-0';
-      } else {
-        accName.textContent = 'Non connesso';
-        accId.textContent = 'Accedi per sincronizzare i voti';
-        accBadge.textContent = 'Offline';
-        accBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2F2F7] text-[#8E8E93] flex-shrink-0';
-      }
-
-      // Rileva dispositivo e modalità standalone PWA
-      detectInstallEnvironment();
-      openSheet('settingsSheet');
-    }
-
-    function detectInstallEnvironment() {
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-      document.getElementById('pwaInstalledBadge').classList.toggle('hidden', !isStandalone);
-
-      const ua = navigator.userAgent || '';
-      const isAndroid = /Android/i.test(ua);
-      setInstallGuideTab(isAndroid ? 'android' : 'ios');
-    }
-
-    function setInstallGuideTab(os) {
-      document.querySelectorAll('#installGuideTabs button').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.os === os);
-      });
-      document.getElementById('installGuideIos').classList.toggle('hidden', os !== 'ios');
-      document.getElementById('installGuideAndroid').classList.toggle('hidden', os !== 'android');
-    }
-
-    function handleToggleBlueGrades() {
-      state.showBlueGrades = document.getElementById('toggleShowBlue').checked;
-      saveState();
-      renderAll();
-    }
-
-    function saveProxyUrl() {
-      const val = document.getElementById('proxyUrlInput').value.trim().replace(/\/+$/, '');
-      if (!val.startsWith('http')) {
-        showToast('Inserisci un URL valido (https://...)');
-        return;
-      }
-      state.proxyUrl = val;
-      saveState();
-      showToast('URL Proxy salvato');
-    }
-
-    function resetProxyUrl() {
-      state.proxyUrl = DEFAULT_PROXY_URL;
-      document.getElementById('proxyUrlInput').value = DEFAULT_PROXY_URL;
-      saveState();
-      showToast('URL Proxy ripristinato');
-    }
-
-    function openLoginFromSettings() {
-      closeSheet('settingsSheet');
-      setTimeout(openLoginSheet, 150);
-    }
-
-    function logoutAccount() {
-      state.auth = { token: null, ident: null, studentId: null, firstName: '', lastName: '', lastSync: null };
-      state.savedCreds = { uid: '', pass: '' };
-      state.grades = [];
-      saveState();
-      closeSheet('settingsSheet');
-      renderAll();
-      showToast('Logout effettuato');
-    }
-
-    function showLoginError(msg) {
-      const box = document.getElementById('loginErrorBox');
-      box.textContent = msg;
-      box.classList.remove('hidden');
-    }
-
-    function hideLoginError() {
-      document.getElementById('loginErrorBox').classList.add('hidden');
-    }
-
-    function setLoginLoading(loading) {
-      const btn = document.getElementById('loginSubmitBtn');
-      btn.disabled = loading;
-      btn.innerHTML = loading
-        ? `<svg class="w-4 h-4 animate-spin-fast" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg><span>Accesso in corso...</span>`
-        : `<span>Accedi e Scarica Voti</span>`;
-    }
-
-    function setSyncingVisual(syncing) {
-      isSyncing = syncing;
-      document.getElementById('syncIcon').classList.toggle('animate-spin-fast', syncing);
-    }
-
-    function openSheet(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeSheet(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    function handleBackdropClick(e, id) {
-      if (e.target.id === id) closeSheet(id);
-    }
-
-    let toastTimer;
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      renderAll();
-    });
-  </script>
+<!-- Toast di notifica -->
+<div id="toast" class="ios-toast" role="status" aria-live="polite"></div>
+
+<div class="max-w-lg mx-auto px-4 pt-4">
+
+<!-- ==================== HEADER ==================== -->
+<header class="flex items-center justify-between gap-2 mb-4">
+<div class="min-w-0">
+<h1 class="text-3xl font-bold tracking-tight text-black leading-tight">MediaViva</h1>
+<p id="syncStatusSubtitle" class="text-xs text-[#8E8E93] font-medium truncate mt-0.5">Non connesso</p>
+</div>
+<div class="flex items-center gap-2 flex-shrink-0">
+<!-- Pulsante Aggiorna (visibile quando connesso) -->
+<button id="headerSyncBtn" onclick="handleHeaderSyncClick()" class="hidden h-10 px-3.5 rounded-full bg-[#007AFF] text-white shadow-sm flex items-center gap-1.5 text-xs font-semibold active:scale-95 transition">
+<svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+</svg>
+<span>Aggiorna</span>
+</button>
+
+<!-- Pulsante Impostazioni -->
+<button onclick="openSettings()" aria-label="Impostazioni" class="w-10 h-10 rounded-full bg-white shadow-sm flex items-center justify-center text-[#8E8E93] active:scale-95 transition">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+<path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+</svg>
+</button>
+</div>
+</header>
+
+<!-- ==================== SCHERMATA LOGIN IN VISTA (NON CONNESSO) ==================== -->
+<section id="inlineLoginView" class="hidden space-y-4">
+<div class="ios-card p-5 text-center">
+<div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-[#007AFF] flex items-center justify-center shadow-sm">
+<svg class="w-10 h-10" viewBox="0 0 180 180">
+<circle cx="90" cy="90" r="54" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="16"></circle>
+<circle cx="90" cy="90" r="54" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-dasharray="265 340" transform="rotate(-90 90 90)"></circle>
+<text x="90" y="106" text-anchor="middle" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="52" font-weight="800" fill="#FFFFFF">8,5</text>
+</svg>
+</div>
+<h2 class="text-lg font-bold text-black">Accedi con ClasseViva</h2>
+<p class="text-xs text-[#8E8E93] mt-1 leading-relaxed">
+Inserisci le credenziali del tuo registro per scaricare i voti e calcolare la media reale.
+</p>
+</div>
+
+<div id="inlineLoginError" class="hidden p-3.5 rounded-2xl bg-[#FFEBEA] text-[#D70015] text-xs font-semibold leading-relaxed"></div>
+
+<!-- Eventuale scelta profilo multiplo -->
+<div id="inlineChoicesBox" class="hidden space-y-2">
+<div class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93] px-1">Seleziona il profilo</div>
+<div id="inlineChoicesList" class="space-y-2"></div>
+</div>
+
+<form id="inlineLoginForm" onsubmit="handleLoginSubmit(event, 'inline')" class="space-y-3.5">
+<div class="ios-card divide-y divide-[#F2F2F7] overflow-hidden">
+<div class="p-3.5">
+<label for="inlineUid" class="block text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Codice Utente o Email</label>
+<input id="inlineUid" name="username" type="text" autocomplete="username" placeholder="Es. S1234567X" required class="w-full text-base bg-transparent outline-none text-black placeholder-[#C7C7CC]" />
+</div>
+<div class="p-3.5">
+<label for="inlinePass" class="block text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Password</label>
+<input id="inlinePass" name="password" type="password" autocomplete="current-password" placeholder="La tua password ClasseViva" required class="w-full text-base bg-transparent outline-none text-black placeholder-[#C7C7CC]" />
+</div>
+</div>
+
+<!-- Switch Resta Connesso ben in vista -->
+<div class="ios-card p-4 flex items-center justify-between gap-3">
+<div>
+<div class="text-sm font-semibold text-black">Resta connesso</div>
+<div class="text-xs text-[#8E8E93] mt-0.5 leading-snug">
+Salva le credenziali solo su questo dispositivo per rinnovare l'accesso automaticamente quando scade la sessione.
+</div>
+</div>
+<label class="ios-switch">
+<input type="checkbox" id="inlineStayLoggedIn" checked />
+<span class="ios-slider"></span>
+</label>
+</div>
+
+<button id="inlineLoginBtn" type="submit" class="w-full bg-[#007AFF] text-white font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition shadow-sm flex items-center justify-center gap-2">
+<span>Accedi e Scarica Voti</span>
+</button>
+</form>
+</section>
+
+<!-- ==================== DASHBOARD PRINCIPALE ==================== -->
+<main id="mainContent" class="hidden">
+<!-- Segmented Control Periodo -->
+<div class="ios-segmented mb-4" id="periodSelector">
+<button type="button" data-period="1" onclick="setPeriod('1')">1° Periodo</button>
+<button type="button" data-period="2" onclick="setPeriod('2')">2° Periodo</button>
+<button type="button" data-period="all" class="active" onclick="setPeriod('all')">Tutto l'anno</button>
+</div>
+
+<!-- Card Principale Media -->
+<section class="ios-card p-5 mb-5">
+<div class="flex items-center justify-between gap-3">
+<!-- Sinistra: Grafico circolare Media delle Medie -->
+<div class="flex items-center gap-3.5 min-w-0">
+<div class="relative w-20 h-20 flex-shrink-0">
+<svg class="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
+<circle cx="40" cy="40" r="34" fill="none" stroke="#F2F2F7" stroke-width="7"></circle>
+<circle id="avgRing" cx="40" cy="40" r="34" fill="none" stroke="#D1D1D6" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.63" stroke-dashoffset="213.63" style="transition: stroke-dashoffset 0.5s ease, stroke 0.3s ease;"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span id="mediaDelleMedieVal" class="text-xl font-bold tracking-tight text-black">—</span>
+</div>
+</div>
+<!-- Centro: Titolo e sottotitolo -->
+<div class="min-w-0">
+<div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">MEDIA DELLE MEDIE</div>
+<div class="text-xs text-[#8E8E93] mt-0.5 leading-snug">Media tra le medie delle singole materie</div>
+</div>
+</div>
+
+<!-- Destra: Media Generale -->
+<div class="text-right pl-3 border-l border-[#E5E5EA] flex-shrink-0">
+<div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">GENERALE</div>
+<div id="mediaGeneraleVal" class="text-2xl font-bold text-black mt-0.5">—</div>
+<div class="text-[11px] text-[#8E8E93]">tutti i voti</div>
+</div>
+</div>
+
+<!-- 3 Riquadri compatti statistiche -->
+<div class="grid grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-[#F2F2F7] text-center">
+<div class="bg-[#F2F2F7] rounded-xl py-2.5 px-1">
+<div id="statTotalGrades" class="text-base font-bold text-black">0</div>
+<div class="text-[11px] text-[#8E8E93] font-medium">Voti validi</div>
+</div>
+<div class="bg-[#E8F8EE] rounded-xl py-2.5 px-1">
+<div id="statSuff" class="text-base font-bold text-[#248A3D]">0</div>
+<div class="text-[11px] text-[#248A3D] font-medium">Materie ≥ 6</div>
+</div>
+<div class="bg-[#FFEBEA] rounded-xl py-2.5 px-1">
+<div id="statInsuff" class="text-base font-bold text-[#D70015]">0</div>
+<div class="text-[11px] text-[#D70015] font-medium">Materie &lt; 6</div>
+</div>
+</div>
+</section>
+
+<!-- Intestazione Lista Materie + Simulatore -->
+<div class="flex items-center justify-between mb-3 px-1">
+<h2 class="text-lg font-bold text-black">Le tue Materie</h2>
+<button onclick="openSimulator()" class="inline-flex items-center gap-1.5 bg-white text-[#5856D6] text-xs font-semibold px-3.5 py-1.5 rounded-full shadow-sm active:scale-95 transition">
+<span>🎯</span>
+<span>Simulatore</span>
+</button>
+</div>
+
+<!-- Lista Card Materie -->
+<div id="subjectsList" class="space-y-3"></div>
+
+<!-- Stato nessun voto nel periodo -->
+<div id="emptyPeriodState" class="hidden ios-card p-6 text-center">
+<div class="text-3xl mb-1.5">📭</div>
+<p class="text-sm font-semibold text-black">Nessun voto in questo periodo</p>
+<p class="text-xs text-[#8E8E93] mt-1">Seleziona un altro periodo in alto oppure premi Aggiorna.</p>
+</div>
+</main>
+
+</div>
+
+<!-- ==================== MODALE: RIAUTENTICAZIONE LOGIN ==================== -->
+<div id="loginSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'loginSheet')">
+<div class="sheet-panel p-5">
+<div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
+<div class="flex items-center justify-between mb-4">
+<div>
+<h3 class="text-lg font-bold text-black">Accedi a ClasseViva</h3>
+<p id="modalLoginSubtitle" class="text-xs text-[#8E8E93]">Rinnova la sessione del tuo registro</p>
+</div>
+<button onclick="closeSheet('loginSheet')" class="text-sm font-semibold text-[#8E8E93] p-1">Chiudi</button>
+</div>
+
+<div id="modalLoginError" class="hidden mb-4 p-3 rounded-xl bg-[#FFEBEA] text-[#D70015] text-xs font-semibold leading-relaxed"></div>
+
+<div id="modalChoicesBox" class="hidden mb-4 space-y-2">
+<div class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93] px-1">Seleziona il profilo</div>
+<div id="modalChoicesList" class="space-y-2"></div>
+</div>
+
+<form id="modalLoginForm" onsubmit="handleLoginSubmit(event, 'modal')" class="space-y-4">
+<div class="ios-card divide-y divide-[#F2F2F7] overflow-hidden">
+<div class="p-3.5">
+<label for="modalUid" class="block text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Codice Utente o Email</label>
+<input id="modalUid" name="username" type="text" autocomplete="username" placeholder="Es. S1234567X" required class="w-full text-base bg-transparent outline-none text-black placeholder-[#C7C7CC]" />
+</div>
+<div class="p-3.5">
+<label for="modalPass" class="block text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Password</label>
+<input id="modalPass" name="password" type="password" autocomplete="current-password" placeholder="La tua password" required class="w-full text-base bg-transparent outline-none text-black placeholder-[#C7C7CC]" />
+</div>
+</div>
+
+<div class="ios-card p-3.5 flex items-center justify-between gap-3">
+<div>
+<div class="text-sm font-semibold text-black">Resta connesso</div>
+<div class="text-xs text-[#8E8E93] mt-0.5 leading-snug">
+Salva le credenziali solo su questo dispositivo per rinnovare l'accesso automaticamente quando scade la sessione.
+</div>
+</div>
+<label class="ios-switch">
+<input type="checkbox" id="modalStayLoggedIn" checked />
+<span class="ios-slider"></span>
+</label>
+</div>
+
+<button id="modalLoginBtn" type="submit" class="w-full bg-[#007AFF] text-white font-semibold py-3.5 rounded-2xl active:scale-[0.98] transition shadow-sm flex items-center justify-center gap-2">
+<span>Accedi e Aggiorna Voti</span>
+</button>
+</form>
+</div>
+</div>
+
+<!-- ==================== MODALE: DETTAGLIO VOTO ==================== -->
+<div id="gradeDetailSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'gradeDetailSheet')">
+<div class="sheet-panel p-5">
+<div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
+<div class="flex items-start justify-between gap-3 mb-4">
+<div class="min-w-0">
+<h3 id="detailSubject" class="text-lg font-bold text-black leading-snug"></h3>
+<p id="detailMeta" class="text-xs text-[#8E8E93] mt-0.5"></p>
+</div>
+<div id="detailBadge" class="px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0"></div>
+</div>
+
+<div id="detailBlueNotice" class="hidden mb-3 px-3.5 py-2.5 rounded-xl bg-[#E5F1FF] text-[#007AFF] text-xs font-semibold border border-[#007AFF]/20">
+Voto blu: non fa media nel calcolo scolastico.
+</div>
+
+<div class="ios-card p-4 mb-4">
+<div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93] mb-1">Note del docente</div>
+<p id="detailNotes" class="text-sm text-[#1C1C1E] leading-relaxed"></p>
+</div>
+
+<button onclick="closeSheet('gradeDetailSheet')" class="w-full bg-white text-black font-semibold py-3 rounded-2xl active:scale-[0.98] transition shadow-sm">
+Chiudi
+</button>
+</div>
+</div>
+
+<!-- ==================== MODALE: SIMULATORE ==================== -->
+<div id="simulatorSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'simulatorSheet')">
+<div class="sheet-panel p-5">
+<div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-black">🎯 Simulatore</h3>
+<button onclick="closeSheet('simulatorSheet')" class="text-sm font-semibold text-[#8E8E93] p-1">Chiudi</button>
+</div>
+
+<!-- Selettore Materia -->
+<div class="ios-card p-3.5 mb-3">
+<div class="flex items-center justify-between mb-1.5">
+<label for="simSubjectSelect" class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Materia</label>
+<span id="simCurrentAvgBadge" class="text-xs font-bold text-[#007AFF]"></span>
+</div>
+<select id="simSubjectSelect" onchange="onSimSubjectChange()" class="w-full text-sm font-semibold bg-[#F2F2F7] rounded-xl p-3 outline-none text-black"></select>
+</div>
+
+<!-- Segmented Mode: Obiettivo vs Voti Ipotetici -->
+<div class="ios-segmented ios-segmented-2 mb-4" id="simModeSelector">
+<button type="button" data-mode="target" class="active" onclick="setSimMode('target')">Obiettivo Media</button>
+<button type="button" data-mode="hypo" onclick="setSimMode('hypo')">Simula Voti</button>
+</div>
+
+<!-- MODALITÀ A: Obiettivo Media -->
+<div id="simTargetPane" class="space-y-3">
+<div class="ios-card p-4">
+<div class="flex items-center justify-between mb-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93]">Media obiettivo</span>
+<span id="simTargetValDisplay" class="text-lg font-bold text-[#007AFF]">8,00</span>
+</div>
+<div class="grid grid-cols-4 gap-2 mb-3">
+<button type="button" onclick="setSimTarget(6)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">6</button>
+<button type="button" onclick="setSimTarget(7)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">7</button>
+<button type="button" onclick="setSimTarget(8)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">8</button>
+<button type="button" onclick="setSimTarget(9)" class="py-2 rounded-xl bg-[#F2F2F7] text-sm font-bold active:bg-[#E5E5EA]">9</button>
+</div>
+<input id="simTargetRange" type="range" min="5" max="10" step="0.25" value="8" oninput="setSimTarget(this.value)" class="w-full accent-[#007AFF]" />
+
+<div class="mt-4 pt-3 border-t border-[#F2F2F7] flex items-center justify-between">
+<span class="text-xs font-semibold text-[#3A3A3C]">Numero prossime verifiche</span>
+<div class="flex gap-1.5" id="simTestsCountGroup">
+<button type="button" data-tests="1" onclick="setSimTestsCount(1)" class="w-9 h-8 rounded-lg text-xs font-bold bg-[#007AFF] text-white">1</button>
+<button type="button" data-tests="2" onclick="setSimTestsCount(2)" class="w-9 h-8 rounded-lg text-xs font-bold bg-[#F2F2F7] text-[#3A3A3C]">2</button>
+<button type="button" data-tests="3" onclick="setSimTestsCount(3)" class="w-9 h-8 rounded-lg text-xs font-bold bg-[#F2F2F7] text-[#3A3A3C]">3</button>
+</div>
+</div>
+</div>
+
+<div id="simTargetResult" class="ios-card p-5 text-center"></div>
+</div>
+
+<!-- MODALITÀ B: Voti Ipotetici -->
+<div id="simHypoPane" class="hidden space-y-3">
+<div class="ios-card p-4">
+<div class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93] mb-2">Aggiungi voto ipotetico</div>
+<div class="flex gap-2">
+<input id="hypoInput" type="number" min="1" max="10" step="0.25" placeholder="Es. 8 o 7.5" class="flex-1 bg-[#F2F2F7] rounded-xl px-3.5 py-2.5 text-base font-semibold outline-none text-black" />
+<button type="button" onclick="addHypoGrade()" class="bg-[#007AFF] text-white text-sm font-semibold px-4 rounded-xl active:scale-95 transition">Aggiungi</button>
+</div>
+
+<div class="flex flex-wrap gap-1.5 mt-3">
+<button type="button" onclick="quickAddHypo(5)" class="px-2.5 py-1 rounded-lg bg-[#FFEBEA] text-[#D70015] text-xs font-bold">5</button>
+<button type="button" onclick="quickAddHypo(6)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">6</button>
+<button type="button" onclick="quickAddHypo(7)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">7</button>
+<button type="button" onclick="quickAddHypo(7.5)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">7½</button>
+<button type="button" onclick="quickAddHypo(8)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">8</button>
+<button type="button" onclick="quickAddHypo(9)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">9</button>
+<button type="button" onclick="quickAddHypo(10)" class="px-2.5 py-1 rounded-lg bg-[#E8F8EE] text-[#248A3D] text-xs font-bold">10</button>
+</div>
+
+<div id="hypoList" class="flex flex-wrap gap-1.5 mt-3 pt-3 border-t border-[#F2F2F7]"></div>
+</div>
+
+<div id="simHypoResult" class="ios-card p-4"></div>
+</div>
+</div>
+</div>
+
+<!-- ==================== MODALE: IMPOSTAZIONI ==================== -->
+<div id="settingsSheet" class="sheet-backdrop" onclick="handleBackdropClick(event, 'settingsSheet')">
+<div class="sheet-panel p-5">
+<div class="w-10 h-1 bg-[#D1D1D6] rounded-full mx-auto mb-4"></div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-black">Impostazioni</h3>
+<button onclick="closeSheet('settingsSheet')" class="text-sm font-semibold text-[#8E8E93] p-1">Chiudi</button>
+</div>
+
+<div class="space-y-4">
+<!-- 1. SEZIONE ACCOUNT & RESTA CONNESSO -->
+<div class="ios-card overflow-hidden divide-y divide-[#F2F2F7]">
+<!-- Stato Account -->
+<div class="p-4 flex items-center justify-between gap-3">
+<div class="min-w-0">
+<div class="text-[11px] font-semibold uppercase tracking-wider text-[#8E8E93]">Account ClasseViva</div>
+<div id="settingsAccountName" class="text-sm font-bold text-black truncate mt-0.5">Non connesso</div>
+<div id="settingsAccountId" class="text-xs text-[#8E8E93] truncate"></div>
+</div>
+<span id="settingsAccountBadge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2F2F7] text-[#8E8E93] flex-shrink-0">Offline</span>
+</div>
+
+<!-- Switch Resta Connesso -->
+<div class="p-4 space-y-3">
+<div class="flex items-center justify-between gap-3">
+<div>
+<div class="text-sm font-semibold text-black">Resta connesso</div>
+<div class="text-xs text-[#8E8E93] mt-0.5 leading-snug">
+Rinnova automaticamente la sessione quando scade salvando le credenziali solo qui.
+</div>
+</div>
+<label class="ios-switch">
+<input type="checkbox" id="settingsStayLoggedIn" onchange="handleSettingsStayToggle()" />
+<span class="ios-slider"></span>
+</label>
+</div>
+
+<!-- Form inline per abilitare Resta Connesso senza fare logout -->
+<form id="settingsInlineCredsForm" onsubmit="handleSaveInlineCreds(event)" class="hidden pt-2 border-t border-[#F2F2F7] space-y-2.5">
+<div class="text-xs font-semibold text-[#007AFF]">Inserisci le credenziali per attivare il rinnovo automatico:</div>
+<input id="settingsInlineUid" type="text" autocomplete="username" placeholder="Codice utente o Email" required class="w-full text-sm bg-[#F2F2F7] rounded-xl px-3 py-2.5 outline-none text-black" />
+<div class="flex gap-2">
+<input id="settingsInlinePass" type="password" autocomplete="current-password" placeholder="Password ClasseViva" required class="flex-1 text-sm bg-[#F2F2F7] rounded-xl px-3 py-2.5 outline-none text-black" />
+<button type="submit" class="bg-[#007AFF] text-white text-xs font-semibold px-4 rounded-xl active:scale-95 transition">Salva</button>
+</div>
+</form>
+</div>
+
+<!-- Esci dall'account -->
+<button id="settingsLogoutBtn" onclick="logoutAccount()" class="w-full text-left p-4 text-sm font-semibold text-[#FF3B30] active:bg-[#F2F2F7] transition">
+Esci dall'account
+</button>
+</div>
+
+<!-- 2. SEZIONE INSTALLA COME APP (iOS & ANDROID) -->
+<div class="ios-card p-4 space-y-3">
+<div class="flex items-center justify-between gap-2">
+<div class="text-sm font-bold text-black">📲 Installa come App</div>
+<span id="pwaInstalledBadge" class="hidden px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#E8F8EE] text-[#248A3D]">
+App già installata ✓
+</span>
+</div>
+
+<div class="ios-segmented ios-segmented-2" id="installGuideTabs">
+<button type="button" data-os="ios" class="active" onclick="setInstallGuideTab('ios')">iPhone (iOS)</button>
+<button type="button" data-os="android" onclick="setInstallGuideTab('android')">Android</button>
+</div>
+
+<!-- Guida iOS -->
+<ol id="installGuideIos" class="space-y-2 text-xs text-[#3A3A3C] leading-relaxed">
+<li class="flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#007AFF] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+<span>Apri questo sito in <strong>Safari</strong>.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#007AFF] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+<span>Tocca il pulsante <strong>Condividi</strong> in basso (il quadrato con la freccia verso l'alto).</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#007AFF] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+<span>Scorri e tocca <strong>Aggiungi alla schermata Home</strong>, poi conferma con <strong>Aggiungi</strong>.</span>
+</li>
+</ol>
+
+<!-- Guida Android -->
+<ol id="installGuideAndroid" class="hidden space-y-2 text-xs text-[#3A3A3C] leading-relaxed">
+<li class="flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#34C759] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+<span>Apri questo sito in <strong>Chrome</strong>.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#34C759] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+<span>Tocca i <strong>tre puntini (⋮)</strong> in alto a destra.</span>
+</li>
+<li class="flex items-start gap-2.5">
+<span class="w-5 h-5 rounded-full bg-[#34C759] text-white font-bold text-[11px] flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+<span>Seleziona <strong>Aggiungi a schermata Home</strong> o <strong>Installa app</strong> e conferma.</span>
+</li>
+</ol>
+</div>
+
+<!-- 3. IMPOSTAZIONI AVANZATE (COLLASSABILE) -->
+<details class="ios-card p-4 group">
+<summary class="text-xs font-semibold uppercase tracking-wider text-[#8E8E93] cursor-pointer list-none flex items-center justify-between">
+<span>Impostazioni avanzate</span>
+<svg class="w-4 h-4 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+</svg>
+</summary>
+<div class="mt-3 pt-3 border-t border-[#F2F2F7] space-y-2">
+<label for="proxyUrlInput" class="block text-[11px] font-semibold text-[#8E8E93]">URL Proxy Cloudflare</label>
+<input id="proxyUrlInput" type="url" class="w-full text-xs bg-[#F2F2F7] rounded-xl p-3 outline-none text-black font-mono" />
+<div class="flex justify-end gap-2 pt-1">
+<button type="button" onclick="resetProxyUrl()" class="text-xs font-semibold text-[#8E8E93] px-3 py-1.5 rounded-lg">Predefinito</button>
+<button type="button" onclick="saveProxyUrl()" class="text-xs font-semibold bg-[#007AFF] text-white px-3.5 py-1.5 rounded-lg active:scale-95 transition">Salva URL</button>
+</div>
+</div>
+</details>
+</div>
+</div>
+</div>
+
+<script>
+// ==================== CONFIGURAZIONE & STATO ====================
+const DEFAULT_PROXY_URL = 'https://media-proxy.lucamagni-it.workers.dev';
+const STORAGE_KEY = 'mediaviva_pwa_v4';
+
+let state = {
+proxyUrl: DEFAULT_PROXY_URL,
+period: 'all', // '1', '2', 'all'
+stayLoggedIn: true,
+grades: [],
+auth: {
+token: null,
+ident: null,
+studentId: null,
+firstName: '',
+lastName: '',
+lastSync: null,
+lastUid: ''
+},
+savedCreds: {
+uid: '',
+pass: ''
+}
+};
+
+let simState = {
+mode: 'target', // 'target' | 'hypo'
+subjectKey: '',
+targetAvg: 8,
+testsCount: 1,
+hypoGrades: []
+};
+
+let isSyncing = false;
+
+// ==================== PERSISTENZA LOCALSTORAGE ====================
+function saveState() {
+try {
+localStorage.setItem(STORAGE_KEY, JSON.stringify({
+proxyUrl: state.proxyUrl,
+stayLoggedIn: state.stayLoggedIn,
+grades: state.grades,
+auth: state.auth,
+savedCreds: state.savedCreds
+}));
+} catch (e) {
+console.error('Errore salvataggio localStorage:', e);
+}
+}
+
+function loadState() {
+try {
+const raw = localStorage.getItem(STORAGE_KEY);
+if (raw) {
+const parsed = JSON.parse(raw);
+if (parsed.proxyUrl) state.proxyUrl = parsed.proxyUrl.replace(/\/+$/, '');
+if (typeof parsed.stayLoggedIn === 'boolean') state.stayLoggedIn = parsed.stayLoggedIn;
+if (Array.isArray(parsed.grades)) state.grades = parsed.grades;
+if (parsed.auth) state.auth = { ...state.auth, ...parsed.auth };
+if (parsed.savedCreds) state.savedCreds = { ...state.savedCreds, ...parsed.savedCreds };
+}
+} catch (e) {
+console.error('Errore lettura localStorage:', e);
+}
+}
+
+// ==================== API CLASSEVIVA VIA PROXY ====================
+function getCleanProxyUrl() {
+return (state.proxyUrl || DEFAULT_PROXY_URL).trim().replace(/\/+$/, '');
+}
+
+async function performLogin(uid, pass, ident = null) {
+const proxy = getCleanProxyUrl();
+const res = await fetch(`${proxy}/auth/login`, {
+method: 'POST',
+headers: { 'Content-Type': 'application/json' },
+body: JSON.stringify({ ident, pass, uid })
+});
+
+let data;
+try {
+data = await res.json();
+} catch {
+throw new Error('Risposta non valida dal proxy Cloudflare. Verifica l\'URL nelle Impostazioni avanzate.');
+}
+
+if (!res.ok) {
+if (res.status === 422 || res.status === 401) {
+throw new Error('Codice utente o password ClasseViva errati.');
+}
+throw new Error(data.error || `Errore di accesso (codice ${res.status}).`);
+}
+
+return data;
+}
+
+async function fetchGradesFromApi(studentId, token) {
+const proxy = getCleanProxyUrl();
+const res = await fetch(`${proxy}/students/${studentId}/grades`, {
+method: 'GET',
+headers: { 'Z-Auth-Token': token }
+});
+
+if (res.status === 401 || res.status === 403) {
+const err = new Error('SESSION_EXPIRED');
+err.code = 'SESSION_EXPIRED';
+throw err;
+}
+
+if (!res.ok) {
+throw new Error(`Impossibile scaricare i voti (errore ${res.status}).`);
+}
+
+const data = await res.json();
+const rawGrades = Array.isArray(data.grades) ? data.grades : [];
+
+// Filtra i voti annullati e normalizza i campi
+return rawGrades
+.filter(g => g.canceled !== true)
+.map((g, idx) => {
+const isBlue = g.color === 'blue' || g.decimalValue === null || g.decimalValue === undefined;
+const periodPos = Number(g.periodPos) || 1;
+return {
+id: g.evtId ? String(g.evtId) : `g_${idx}_${Date.now()}`,
+subjectDesc: toTitleCase(g.subjectDesc || 'Altra Materia'),
+periodPos,
+displayValue: g.displayValue || (g.decimalValue != null ? String(g.decimalValue).replace('.', ',') : '—'),
+decimalValue: isBlue ? null : Number(g.decimalValue),
+color: g.color || (isBlue ? 'blue' : (Number(g.decimalValue) >= 6 ? 'green' : 'red')),
+isBlue,
+evtDate: g.evtDate || '',
+componentDesc: (g.componentDesc || '').trim(),
+notesForFamily: (g.notesForFamily || '').trim()
+};
+});
+}
+
+/**
+* Gestisce il login sia dal form inline (non connesso) sia dal modale di riautenticazione.
+*/
+async function handleLoginSubmit(e, source = 'inline', chosenIdent = null) {
+if (e) e.preventDefault();
+const isInline = source === 'inline';
+
+const uidInput = document.getElementById(isInline ? 'inlineUid' : 'modalUid');
+const passInput = document.getElementById(isInline ? 'inlinePass' : 'modalPass');
+const stayInput = document.getElementById(isInline ? 'inlineStayLoggedIn' : 'modalStayLoggedIn');
+const errBox = document.getElementById(isInline ? 'inlineLoginError' : 'modalLoginError');
+const btn = document.getElementById(isInline ? 'inlineLoginBtn' : 'modalLoginBtn');
+const choicesBox = document.getElementById(isInline ? 'inlineChoicesBox' : 'modalChoicesBox');
+
+const uidVal = uidInput.value.trim();
+const passVal = passInput.value;
+const stayLoggedIn = stayInput.checked;
+
+if (!uidVal || !passVal) return;
+
+errBox.classList.add('hidden');
+setBtnLoading(btn, true, 'Accesso in corso...');
+
+try {
+const loginData = await performLogin(uidVal, passVal, chosenIdent);
+
+// Profili multipli (es. account genitore con più figli)
+if (Array.isArray(loginData.choices) && loginData.choices.length > 0 && !loginData.token) {
+renderChoices(loginData.choices, source);
+setBtnLoading(btn, false, isInline ? 'Accedi e Scarica Voti' : 'Accedi e Aggiorna Voti');
+return;
+}
+
+if (!loginData.token || !loginData.ident) {
+throw new Error('Risposta di login incompleta da ClasseViva.');
+}
+
+const studentId = String(loginData.ident).replace(/\D/g, '');
+const grades = await fetchGradesFromApi(studentId, loginData.token);
+
+state.stayLoggedIn = stayLoggedIn;
+state.auth = {
+token: loginData.token,
+ident: loginData.ident,
+studentId,
+firstName: loginData.firstName || '',
+lastName: loginData.lastName || '',
+lastSync: new Date().toISOString(),
+lastUid: uidVal
+};
+state.savedCreds = stayLoggedIn ? { uid: uidVal, pass: passVal } : { uid: '', pass: '' };
+state.grades = grades;
+saveState();
+
+choicesBox.classList.add('hidden');
+if (!isInline) closeSheet('loginSheet');
+renderAll();
+showToast(`Sincronizzati ${grades.length} voti!`);
+} catch (err) {
+errBox.textContent = err.message || 'Errore di connessione. Riprova tra poco.';
+errBox.classList.remove('hidden');
+} finally {
+setBtnLoading(btn, false, isInline ? 'Accedi e Scarica Voti' : 'Accedi e Aggiorna Voti');
+}
+}
+
+function renderChoices(choices, source) {
+const isInline = source === 'inline';
+const box = document.getElementById(isInline ? 'inlineChoicesBox' : 'modalChoicesBox');
+const list = document.getElementById(isInline ? 'inlineChoicesList' : 'modalChoicesList');
+list.innerHTML = choices.map(c => `
+<button type="button" onclick="handleLoginSubmit(null, '${source}', '${escapeHtml(c.ident)}')" class="w-full ios-card p-3.5 text-left flex items-center justify-between active:scale-[0.99] transition">
+<div>
+<div class="text-sm font-bold text-black">${escapeHtml(c.name || c.ident)}</div>
+<div class="text-xs text-[#8E8E93]">${escapeHtml(c.school || c.ident)}</div>
+</div>
+<span class="text-[#007AFF] text-xs font-bold">Scegli →</span>
+</button>
+`).join('');
+box.classList.remove('hidden');
+}
+
+/**
+* Sincronizza i voti con rinnovo automatico del token se "Resta connesso" è attivo.
+*/
+async function handleHeaderSyncClick() {
+if (!state.auth.token || !state.auth.studentId) {
+openLoginModal('Accedi per sincronizzare i tuoi voti.');
+return;
+}
+if (isSyncing) return;
+
+setSyncingVisual(true);
+try {
+const grades = await fetchGradesFromApi(state.auth.studentId, state.auth.token);
+state.grades = grades;
+state.auth.lastSync = new Date().toISOString();
+saveState();
+renderAll();
+showToast(`Aggiornato: ${grades.length} voti`);
+} catch (err) {
+// Sessione scaduta: tenta rinnovo silenzioso se Resta connesso è attivo
+if (err.code === 'SESSION_EXPIRED' && state.stayLoggedIn && state.savedCreds.uid && state.savedCreds.pass) {
+try {
+const loginData = await performLogin(state.savedCreds.uid, state.savedCreds.pass, state.auth.ident);
+if (loginData.token) {
+state.auth.token = loginData.token;
+const grades = await fetchGradesFromApi(state.auth.studentId, state.auth.token);
+state.grades = grades;
+state.auth.lastSync = new Date().toISOString();
+saveState();
+renderAll();
+showToast(`Sessione rinnovata • ${grades.length} voti`);
+return;
+}
+} catch (renewErr) {
+openLoginModal('Rinnovo automatico fallito (password cambiata?). Inserisci di nuovo le credenziali.');
+return;
+}
+}
+
+if (err.code === 'SESSION_EXPIRED') {
+openLoginModal('La sessione ClasseViva è scaduta. Accedi di nuovo per aggiornare.');
+} else {
+showToast(err.message || 'Errore durante l\'aggiornamento');
+}
+} finally {
+setSyncingVisual(false);
+}
+}
+
+// ==================== LOGICA DATI & CALCOLI ====================
+function getFilteredGrades() {
+return state.grades.filter(g => {
+if (state.period === '1') return g.periodPos === 1;
+if (state.period === '2') return g.periodPos >= 2;
+return true;
+});
+}
+
+function getGroupedSubjects() {
+const filtered = getFilteredGrades();
+const map = new Map();
+
+filtered.forEach(g => {
+const key = g.subjectDesc.toLowerCase();
+if (!map.has(key)) {
+map.set(key, { key, name: g.subjectDesc, grades: [] });
+}
+map.get(key).grades.push(g);
+});
+
+const list = Array.from(map.values()).map(sub => {
+const valid = sub.grades.filter(g => !g.isBlue && g.decimalValue !== null);
+const avg = valid.length > 0
+? valid.reduce((acc, g) => acc + g.decimalValue, 0) / valid.length
+: null;
+return { ...sub, validGrades: valid, avg };
+});
+
+return list.sort((a, b) => a.name.localeCompare(b.name, 'it'));
+}
+
+function getColorScheme(avg) {
+if (avg === null || isNaN(avg)) {
+return { text: 'text-[#8E8E93]', stroke: '#D1D1D6', bg: 'bg-[#F2F2F7]' };
+}
+if (avg >= 6) {
+return { text: 'text-[#248A3D]', stroke: '#34C759', bg: 'bg-[#E8F8EE]' };
+}
+if (avg >= 5.5) {
+return { text: 'text-[#C96B00]', stroke: '#FF9500', bg: 'bg-[#FFF4E5]' };
+}
+return { text: 'text-[#D70015]', stroke: '#FF3B30', bg: 'bg-[#FFEBEA]' };
+}
+
+function formatAvg(n) {
+if (n === null || isNaN(n)) return '—';
+return n.toFixed(2).replace('.', ',');
+}
+
+function toTitleCase(str) {
+return str
+.toLowerCase()
+.replace(/(?:^|\s|['"(\/-])\S/g, m => m.toUpperCase())
+.replace(/\b(Di|E|Ed|In|Con|Su|Per|Tra|Fra|Del|Della|Delle|Dei|Degli|A|Al|Alla|Il|Lo|La|I|Gli|Le)\b/g, m => m.toLowerCase())
+.replace(/^./, c => c.toUpperCase());
+}
+
+function formatIsoDate(iso) {
+if (!iso) return 'Data non disponibile';
+const parts = String(iso).split('-');
+if (parts.length === 3) return `${parts[2]}/${parts[1]}/${parts[0]}`;
+return iso;
+}
+
+// ==================== RENDER INTERFACCIA ====================
+function renderAll() {
+const isLoggedIn = Boolean(state.auth.token || state.grades.length > 0);
+document.getElementById('inlineLoginView').classList.toggle('hidden', isLoggedIn);
+document.getElementById('mainContent').classList.toggle('hidden', !isLoggedIn);
+document.getElementById('headerSyncBtn').classList.toggle('hidden', !isLoggedIn);
+
+renderHeader();
+if (isLoggedIn) {
+const subjects = getGroupedSubjects();
+renderSummary(subjects);
+renderSubjectsList(subjects);
+} else {
+document.getElementById('inlineStayLoggedIn').checked = state.stayLoggedIn;
+}
+}
+
+function renderHeader() {
+const subtitle = document.getElementById('syncStatusSubtitle');
+if (state.auth.token && state.auth.lastSync) {
+const d = new Date(state.auth.lastSync);
+const dd = String(d.getDate()).padStart(2, '0');
+const mm = String(d.getMonth() + 1).padStart(2, '0');
+const hh = String(d.getHours()).padStart(2, '0');
+const min = String(d.getMinutes()).padStart(2, '0');
+const fullName = [state.auth.firstName, state.auth.lastName].filter(Boolean).join(' ');
+subtitle.textContent = fullName
+? `${toTitleCase(fullName)} • Agg. ${dd}/${mm} ${hh}:${min}`
+: `Agg. ${dd}/${mm} ${hh}:${min}`;
+} else {
+subtitle.textContent = 'Non connesso';
+}
+}
+
+function renderSummary(subjects) {
+const subjectAvgs = subjects.filter(s => s.avg !== null).map(s => s.avg);
+const allValidGrades = subjects.flatMap(s => s.validGrades);
+
+const mediaDelleMedie = subjectAvgs.length > 0
+? subjectAvgs.reduce((a, b) => a + b, 0) / subjectAvgs.length
+: null;
+
+const mediaGenerale = allValidGrades.length > 0
+? allValidGrades.reduce((a, b) => a + b.decimalValue, 0) / allValidGrades.length
+: null;
+
+const suffCount = subjectAvgs.filter(a => a >= 6).length;
+const insuffCount = subjectAvgs.filter(a => a < 6).length;
+
+document.getElementById('mediaDelleMedieVal').textContent = formatAvg(mediaDelleMedie);
+document.getElementById('mediaGeneraleVal').textContent = formatAvg(mediaGenerale);
+
+const ring = document.getElementById('avgRing');
+const scheme = getColorScheme(mediaDelleMedie);
+const circumference = 2 * Math.PI * 34; // 213.63
+const pct = mediaDelleMedie !== null ? Math.min(Math.max(mediaDelleMedie / 10, 0), 1) : 0;
+ring.style.strokeDashoffset = circumference - (pct * circumference);
+ring.style.stroke = scheme.stroke;
+
+document.getElementById('statTotalGrades').textContent = allValidGrades.length;
+document.getElementById('statSuff').textContent = suffCount;
+document.getElementById('statInsuff').textContent = insuffCount;
+}
+
+function renderSubjectsList(subjects) {
+const container = document.getElementById('subjectsList');
+const emptyEl = document.getElementById('emptyPeriodState');
+
+if (subjects.length === 0) {
+container.innerHTML = '';
+emptyEl.classList.remove('hidden');
+return;
+}
+
+emptyEl.classList.add('hidden');
+const smallR = 22;
+const smallCirc = 2 * Math.PI * smallR; // ~138.23
+
+container.innerHTML = subjects.map(sub => {
+const scheme = getColorScheme(sub.avg);
+const pct = sub.avg !== null ? Math.min(Math.max(sub.avg / 10, 0), 1) : 0;
+const dashOffset = smallCirc - (pct * smallCirc);
+
+const pillsHtml = sub.grades.map(g => {
+let pillStyle = 'bg-[#E8F8EE] text-[#248A3D]';
+if (g.isBlue) {
+pillStyle = 'bg-[#E5F1FF] text-[#007AFF] border border-[#007AFF]/35';
+} else if (g.decimalValue < 5.5) {
+pillStyle = 'bg-[#FFEBEA] text-[#D70015]';
+} else if (g.decimalValue < 6) {
+pillStyle = 'bg-[#FFF4E5] text-[#C96B00]';
+}
+return `
+<button type="button" onclick="openGradeDetail('${escapeHtml(g.id)}')" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold ${pillStyle} active:scale-95 transition">
+${escapeHtml(g.displayValue)}
+</button>
+`;
+}).join('');
+
+return `
+<article class="ios-card p-4 flex items-center justify-between gap-3">
+<!-- Lato sinistro: Nome materia + pillole voti -->
+<div class="min-w-0 flex-1">
+<h3 class="text-[15px] font-bold text-black leading-snug break-words">${escapeHtml(sub.name)}</h3>
+<div class="flex flex-wrap gap-1.5 mt-2">
+${pillsHtml}
+</div>
+</div>
+
+<!-- Lato destro: Cerchio media materia -->
+<div class="relative w-[54px] h-[54px] flex-shrink-0 flex items-center justify-center">
+<svg class="w-[54px] h-[54px] -rotate-90" viewBox="0 0 54 54">
+<circle cx="27" cy="27" r="${smallR}" fill="none" stroke="#F2F2F7" stroke-width="4.5"></circle>
+<circle cx="27" cy="27" r="${smallR}" fill="none" stroke="${scheme.stroke}" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="${smallCirc.toFixed(2)}" stroke-dashoffset="${dashOffset.toFixed(2)}"></circle>
+</svg>
+<span class="absolute text-[12px] font-bold tracking-tight ${sub.avg !== null ? 'text-black' : 'text-[#8E8E93]'}">
+${formatAvg(sub.avg)}
+</span>
+</div>
+</article>
+`;
+}).join('');
+}
+
+// ==================== DETTAGLIO VOTO ====================
+function openGradeDetail(gradeId) {
+const g = state.grades.find(item => item.id === gradeId);
+if (!g) return;
+
+document.getElementById('detailSubject').textContent = g.subjectDesc;
+const periodLabel = g.periodPos >= 2 ? '2° Periodo' : '1° Periodo';
+const typeLabel = g.componentDesc ? ` • ${g.componentDesc}` : '';
+document.getElementById('detailMeta').textContent = `${formatIsoDate(g.evtDate)} • ${periodLabel}${typeLabel}`;
+
+const badge = document.getElementById('detailBadge');
+badge.textContent = g.displayValue;
+if (g.isBlue) {
+badge.className = 'px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0 bg-[#E5F1FF] text-[#007AFF] border border-[#007AFF]/30';
+} else if (g.decimalValue >= 6) {
+badge.className = 'px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0 bg-[#E8F8EE] text-[#248A3D]';
+} else if (g.decimalValue >= 5.5) {
+badge.className = 'px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0 bg-[#FFF4E5] text-[#C96B00]';
+} else {
+badge.className = 'px-3.5 py-1.5 rounded-2xl text-lg font-bold flex-shrink-0 bg-[#FFEBEA] text-[#D70015]';
+}
+
+document.getElementById('detailBlueNotice').classList.toggle('hidden', !g.isBlue);
+document.getElementById('detailNotes').textContent = g.notesForFamily || 'Nessuna nota inserita dal docente.';
+
+openSheet('gradeDetailSheet');
+}
+
+// ==================== SIMULATORE ====================
+function openSimulator() {
+const subjects = getGroupedSubjects();
+if (subjects.length === 0) {
+showToast('Nessuna materia disponibile nel periodo selezionato');
+return;
+}
+
+const select = document.getElementById('simSubjectSelect');
+select.innerHTML = subjects.map(s => `<option value="${escapeHtml(s.key)}">${escapeHtml(s.name)}</option>`).join('');
+
+simState.subjectKey = subjects[0].key;
+simState.hypoGrades = [];
+setSimMode('target');
+setSimTestsCount(1);
+setSimTarget(8);
+onSimSubjectChange();
+openSheet('simulatorSheet');
+}
+
+function onSimSubjectChange() {
+simState.subjectKey = document.getElementById('simSubjectSelect').value;
+simState.hypoGrades = [];
+updateSimulatorUI();
+}
+
+function setSimMode(mode) {
+simState.mode = mode;
+document.querySelectorAll('#simModeSelector button').forEach(btn => {
+btn.classList.toggle('active', btn.dataset.mode === mode);
+});
+document.getElementById('simTargetPane').classList.toggle('hidden', mode !== 'target');
+document.getElementById('simHypoPane').classList.toggle('hidden', mode !== 'hypo');
+updateSimulatorUI();
+}
+
+function setSimTarget(val) {
+simState.targetAvg = parseFloat(val);
+document.getElementById('simTargetRange').value = simState.targetAvg;
+document.getElementById('simTargetValDisplay').textContent = formatAvg(simState.targetAvg);
+updateSimulatorUI();
+}
+
+function setSimTestsCount(n) {
+simState.testsCount = n;
+document.querySelectorAll('#simTestsCountGroup button').forEach(btn => {
+const active = Number(btn.dataset.tests) === n;
+btn.className = `w-9 h-8 rounded-lg text-xs font-bold ${active ? 'bg-[#007AFF] text-white' : 'bg-[#F2F2F7] text-[#3A3A3C]'}`;
+});
+updateSimulatorUI();
+}
+
+function addHypoGrade() {
+const input = document.getElementById('hypoInput');
+const val = parseFloat(String(input.value).replace(',', '.'));
+if (isNaN(val) || val < 1 || val > 10) {
+showToast('Inserisci un voto tra 1 e 10');
+return;
+}
+simState.hypoGrades.push(val);
+input.value = '';
+updateSimulatorUI();
+}
+
+function quickAddHypo(val) {
+simState.hypoGrades.push(val);
+updateSimulatorUI();
+}
+
+function removeHypoGrade(index) {
+simState.hypoGrades.splice(index, 1);
+updateSimulatorUI();
+}
+
+function updateSimulatorUI() {
+const subjects = getGroupedSubjects();
+const sub = subjects.find(s => s.key === simState.subjectKey);
+if (!sub) return;
+
+const currentBadge = document.getElementById('simCurrentAvgBadge');
+currentBadge.textContent = sub.avg !== null ? `Media attuale: ${formatAvg(sub.avg)}` : 'Nessun voto valido';
+
+// --- MODALITÀ A: Obiettivo Media ---
+const targetBox = document.getElementById('simTargetResult');
+const n = sub.validGrades.length;
+const sum = sub.validGrades.reduce((a, g) => a + g.decimalValue, 0);
+const k = simState.testsCount;
+const goal = simState.targetAvg;
+
+const needed = (goal * (n + k) - sum) / k;
+const testsLabel = k === 1 ? 'nella prossima verifica' : `di media nelle prossime ${k} verifiche`;
+
+if (sub.avg !== null && sub.avg >= goal) {
+targetBox.innerHTML = `
+<div class="text-xs font-semibold uppercase text-[#248A3D] mb-1">Obiettivo già raggiunto</div>
+<div class="text-3xl font-bold text-[#248A3D]">${formatAvg(sub.avg)}</div>
+<p class="text-xs text-[#8E8E93] mt-2">Puoi prendere anche <strong>${formatAvg(Math.max(needed, 1))}</strong> ${testsLabel} per restare a ${formatAvg(goal)}.</p>
+`;
+} else if (needed > 10) {
+targetBox.innerHTML = `
+<div class="text-xs font-semibold uppercase text-[#D70015] mb-1">Non raggiungibile con ${k} ${k === 1 ? 'voto' : 'voti'}</div>
+<div class="text-2xl font-bold text-[#D70015]">Servirebbe ${formatAvg(needed)}</div>
+<p class="text-xs text-[#8E8E93] mt-2">Prova ad aumentare il numero di verifiche o abbassare leggermente l'obiettivo.</p>
+`;
+} else {
+targetBox.innerHTML = `
+<div class="text-xs font-semibold uppercase text-[#8E8E93] mb-1">Ti serve prendere</div>
+<div class="text-4xl font-bold text-[#007AFF]">${formatAvg(Math.max(needed, 1))}</div>
+<p class="text-xs text-[#8E8E93] mt-2">${testsLabel} per arrivare a <strong>${formatAvg(goal)}</strong> in ${escapeHtml(sub.name)}.</p>
+`;
+}
+
+// --- MODALITÀ B: Voti Ipotetici ---
+const hypoList = document.getElementById('hypoList');
+if (simState.hypoGrades.length === 0) {
+hypoList.innerHTML = `<span class="text-xs text-[#AEAEB2] italic">Nessun voto ipotetico aggiunto</span>`;
+} else {
+hypoList.innerHTML = simState.hypoGrades.map((v, idx) => `
+<button type="button" onclick="removeHypoGrade(${idx})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold ${v >= 6 ? 'bg-[#E8F8EE] text-[#248A3D]' : 'bg-[#FFEBEA] text-[#D70015]'}">
+<span>${formatAvg(v)}</span>
+<span class="opacity-60">×</span>
+</button>
+`).join('');
+}
+
+const hypoSum = simState.hypoGrades.reduce((a, b) => a + b, 0);
+const newCount = n + simState.hypoGrades.length;
+const newSubAvg = newCount > 0 ? (sum + hypoSum) / newCount : null;
+
+const currentAvgs = subjects.filter(s => s.avg !== null).map(s => s.avg);
+const oldOverall = currentAvgs.length > 0 ? currentAvgs.reduce((a, b) => a + b, 0) / currentAvgs.length : null;
+
+const simulatedAvgs = subjects.map(s => (s.key === sub.key ? newSubAvg : s.avg)).filter(a => a !== null);
+const newOverall = simulatedAvgs.length > 0 ? simulatedAvgs.reduce((a, b) => a + b, 0) / simulatedAvgs.length : null;
+
+const subDiff = (newSubAvg !== null && sub.avg !== null) ? newSubAvg - sub.avg : 0;
+const overallDiff = (newOverall !== null && oldOverall !== null) ? newOverall - oldOverall : 0;
+
+document.getElementById('simHypoResult').innerHTML = `
+<div class="grid grid-cols-2 gap-3 text-center">
+<div class="bg-[#F2F2F7] rounded-xl p-3">
+<div class="text-[11px] font-semibold uppercase text-[#8E8E93]">Nuova media materia</div>
+<div class="text-2xl font-bold text-black mt-0.5">${formatAvg(newSubAvg)}</div>
+<div class="text-xs font-semibold mt-0.5 ${subDiff >= 0 ? 'text-[#248A3D]' : 'text-[#D70015]'}">
+${subDiff === 0 ? 'Invariata' : `${subDiff > 0 ? '+' : ''}${formatAvg(subDiff)}`}
+</div>
+</div>
+<div class="bg-[#F2F2F7] rounded-xl p-3">
+<div class="text-[11px] font-semibold uppercase text-[#8E8E93]">Media delle medie</div>
+<div class="text-2xl font-bold text-black mt-0.5">${formatAvg(newOverall)}</div>
+<div class="text-xs font-semibold mt-0.5 ${overallDiff >= 0 ? 'text-[#248A3D]' : 'text-[#D70015]'}">
+${overallDiff === 0 ? 'Invariata' : `${overallDiff > 0 ? '+' : ''}${formatAvg(overallDiff)}`}
+</div>
+</div>
+</div>
+`;
+}
+
+// ==================== IMPOSTAZIONI & RESTA CONNESSO ====================
+function openSettings() {
+document.getElementById('proxyUrlInput').value = getCleanProxyUrl();
+document.getElementById('settingsInlineCredsForm').classList.add('hidden');
+
+const isConnected = Boolean(state.auth.token);
+const accName = document.getElementById('settingsAccountName');
+const accId = document.getElementById('settingsAccountId');
+const accBadge = document.getElementById('settingsAccountBadge');
+const logoutBtn = document.getElementById('settingsLogoutBtn');
+
+if (isConnected) {
+const fullName = [state.auth.firstName, state.auth.lastName].filter(Boolean).join(' ');
+accName.textContent = fullName ? toTitleCase(fullName) : 'Studente connesso';
+accId.textContent = state.auth.ident ? `ID: ${state.auth.ident}` : '';
+accBadge.textContent = 'Connesso';
+accBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-[#E8F8EE] text-[#248A3D] flex-shrink-0';
+logoutBtn.classList.remove('hidden');
+} else {
+accName.textContent = 'Non connesso';
+accId.textContent = 'Accedi dalla schermata principale';
+accBadge.textContent = 'Offline';
+accBadge.className = 'px-2.5 py-1 rounded-full text-xs font-bold bg-[#F2F2F7] text-[#8E8E93] flex-shrink-0';
+logoutBtn.classList.add('hidden');
+}
+
+document.getElementById('settingsStayLoggedIn').checked = state.stayLoggedIn && Boolean(state.savedCreds.uid && state.savedCreds.pass);
+
+detectInstallEnvironment();
+openSheet('settingsSheet');
+}
+
+function handleSettingsStayToggle() {
+const checked = document.getElementById('settingsStayLoggedIn').checked;
+const inlineForm = document.getElementById('settingsInlineCredsForm');
+
+if (checked) {
+// Se abbiamo già le credenziali salvate, abilita subito
+if (state.savedCreds.uid && state.savedCreds.pass) {
+state.stayLoggedIn = true;
+saveState();
+inlineForm.classList.add('hidden');
+showToast('Rinnovo automatico attivo');
+} else {
+// Mostra i due campetti inline per salvare senza fare logout
+document.getElementById('settingsInlineUid').value = state.auth.lastUid || state.auth.ident || '';
+document.getElementById('settingsInlinePass').value = '';
+inlineForm.classList.remove('hidden');
+}
+} else {
+// Disattiva e cancella subito le credenziali salvate (mantenendo voti e sessione)
+state.stayLoggedIn = false;
+state.savedCreds = { uid: '', pass: '' };
+saveState();
+inlineForm.classList.add('hidden');
+showToast('Credenziali rimosse dal dispositivo');
+}
+}
+
+function handleSaveInlineCreds(e) {
+e.preventDefault();
+const uid = document.getElementById('settingsInlineUid').value.trim();
+const pass = document.getElementById('settingsInlinePass').value;
+if (!uid || !pass) return;
+
+state.stayLoggedIn = true;
+state.savedCreds = { uid, pass };
+state.auth.lastUid = uid;
+saveState();
+
+document.getElementById('settingsInlineCredsForm').classList.add('hidden');
+document.getElementById('settingsInlinePass').value = '';
+showToast('Resta connesso attivato ✓');
+}
+
+function detectInstallEnvironment() {
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+document.getElementById('pwaInstalledBadge').classList.toggle('hidden', !isStandalone);
+
+const ua = navigator.userAgent || '';
+const isAndroid = /Android/i.test(ua);
+setInstallGuideTab(isAndroid ? 'android' : 'ios');
+}
+
+function setInstallGuideTab(os) {
+document.querySelectorAll('#installGuideTabs button').forEach(btn => {
+btn.classList.toggle('active', btn.dataset.os === os);
+});
+document.getElementById('installGuideIos').classList.toggle('hidden', os !== 'ios');
+document.getElementById('installGuideAndroid').classList.toggle('hidden', os !== 'android');
+}
+
+function saveProxyUrl() {
+const val = document.getElementById('proxyUrlInput').value.trim().replace(/\/+$/, '');
+if (!val.startsWith('http')) {
+showToast('Inserisci un URL valido (https://...)');
+return;
+}
+state.proxyUrl = val;
+saveState();
+showToast('URL Proxy salvato');
+}
+
+function resetProxyUrl() {
+state.proxyUrl = DEFAULT_PROXY_URL;
+document.getElementById('proxyUrlInput').value = DEFAULT_PROXY_URL;
+saveState();
+showToast('URL Proxy ripristinato');
+}
+
+function logoutAccount() {
+state.auth = { token: null, ident: null, studentId: null, firstName: '', lastName: '', lastSync: null, lastUid: '' };
+state.savedCreds = { uid: '', pass: '' };
+state.grades = [];
+saveState();
+closeSheet('settingsSheet');
+renderAll();
+showToast('Logout effettuato');
+}
+
+// ==================== UTILITY UI ====================
+function setPeriod(p) {
+state.period = p;
+document.querySelectorAll('#periodSelector button').forEach(btn => {
+btn.classList.toggle('active', btn.dataset.period === p);
+});
+renderAll();
+}
+
+function openLoginModal(subtitleMsg = 'Rinnova la sessione del tuo registro') {
+document.getElementById('modalLoginSubtitle').textContent = subtitleMsg;
+document.getElementById('modalLoginError').classList.add('hidden');
+document.getElementById('modalChoicesBox').classList.add('hidden');
+document.getElementById('modalUid').value = state.savedCreds.uid || state.auth.lastUid || '';
+document.getElementById('modalPass').value = '';
+document.getElementById('modalStayLoggedIn').checked = state.stayLoggedIn;
+openSheet('loginSheet');
+}
+
+function setBtnLoading(btn, loading, text) {
+btn.disabled = loading;
+btn.innerHTML = loading
+? `<svg class="w-4 h-4 animate-spin-fast" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg><span>${text}</span>`
+: `<span>${text}</span>`;
+}
+
+function setSyncingVisual(syncing) {
+isSyncing = syncing;
+document.getElementById('syncIcon').classList.toggle('animate-spin-fast', syncing);
+}
+
+function openSheet(id) {
+document.getElementById(id).classList.add('open');
+}
+
+function closeSheet(id) {
+document.getElementById(id).classList.remove('open');
+}
+
+function handleBackdropClick(e, id) {
+if (e.target.id === id) closeSheet(id);
+}
+
+let toastTimer;
+function showToast(msg) {
+const el = document.getElementById('toast');
+el.textContent = msg;
+el.classList.add('show');
+clearTimeout(toastTimer);
+toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function escapeHtml(str) {
+return String(str)
+.replace(/&/g, '&amp;')
+.replace(/</g, '&lt;')
+.replace(/>/g, '&gt;')
+.replace(/"/g, '&quot;');
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+loadState();
+renderAll();
+});
+</script>
 </body>
 </html>
